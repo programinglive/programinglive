@@ -18,7 +18,14 @@ async function pngSize(relativePath) {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) }
 }
 
-test('Netlify sends a baseline security header set on every route', () => {
+test('Netlify and Next.js both send a baseline security header set on every route', async () => {
+  const { default: nextConfig } = await import('../next.config.mjs')
+  assert.equal(typeof nextConfig.headers, 'function', 'next.config.mjs must define headers() so SSR/HTML routes receive security headers on Netlify')
+  const nextRules = await nextConfig.headers()
+  const catchAllRule = nextRules.find((rule) => rule.source === '/:path*')
+  assert.ok(catchAllRule, 'next.config.mjs headers() must include a /:path* catch-all rule')
+  const nextHeaderNames = new Set(catchAllRule.headers.map((header) => header.key))
+
   for (const header of [
     'Content-Security-Policy',
     'X-Frame-Options',
@@ -27,9 +34,19 @@ test('Netlify sends a baseline security header set on every route', () => {
     'X-Content-Type-Options',
     'Strict-Transport-Security',
   ]) {
-    assert.ok(netlify.includes(header), `Missing security header: ${header}`)
+    assert.ok(netlify.includes(header), `Missing security header in netlify.toml: ${header}`)
+    assert.ok(nextHeaderNames.has(header), `Missing security header in next.config.mjs: ${header}`)
   }
   assert.match(netlify, /for\s*=\s*"\/\*"/, 'Header rules must apply to every path')
+})
+
+test('homepage meta description stays within the SEO length budget (<= 160 chars)', () => {
+  const match = layout.match(/description:\s*'([^']+)'/)
+  assert.ok(match, 'Expected metadata.description in app/layout.tsx')
+  assert.ok(
+    match[1].length >= 50 && match[1].length <= 160,
+    `Expected description length 50..160, got ${match[1].length}`,
+  )
 })
 
 test('site links resolve to App Router routes instead of legacy static files', async () => {
