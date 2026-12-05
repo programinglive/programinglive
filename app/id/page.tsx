@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import SiteShell from '../../components/SiteShell'
+import { SponsorCard } from '../../components/Sponsors'
 import { ButtonLink, Container, Eyebrow, SectionHeading, StatusBadge } from '../../components/ui'
 import {
   approachStepsId,
@@ -9,6 +10,11 @@ import {
   programsId,
 } from '../../data/site-content'
 import developmentProgress from '../../data/development-progress.json'
+
+/**
+ * @zettly-code PL-KENARI-SPONSOR-HOME-ID-001
+ * @purpose Place the Indonesian kenari sponsor acknowledgement on the /id homepage between partnerships and the roadmap bulletin.
+ */
 
 export const metadata: Metadata = {
   title: 'Membangun Jalur dari Belajar Menuju Kesempatan',
@@ -194,6 +200,12 @@ export default function IndonesianHomePage() {
           <div className="mt-8">
             <ButtonLink href="/id/partners">Menjadi Mitra</ButtonLink>
           </div>
+        </Container>
+      </section>
+
+      <section id="sponsors" className="py-16 sm:py-20">
+        <Container>
+          <SponsorCard locale="id" />
         </Container>
       </section>
 

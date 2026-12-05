@@ -1,0 +1,75 @@
+[
+  {
+    "id": "PL-KENARI-SPONSOR-ASSET-LOCKUP-001",
+    "purpose": "Ship the official kenari wordmark lockup for the bilingual sponsor acknowledgement without altering its colors or geometry.",
+    "domain": "site-assets",
+    "targetFile": "public/brand/kenari-lockup.png",
+    "entity": "kenari-lockup",
+    "related": [
+      "data/sponsors.ts",
+      "components/Sponsors.tsx",
+      "README.md",
+      "docs/SPONSORS.md"
+    ],
+    "tests": [
+      "tests/kenari-sponsor.test.js"
+    ]
+  },
+  {
+    "id": "PL-KENARI-SPONSOR-ASSET-MARK-001",
+    "purpose": "Ship the official kenari square mark used by the compact footer sponsor credit.",
+    "domain": "site-assets",
+    "targetFile": "public/brand/kenari-mark.png",
+    "entity": "kenari-mark",
+    "related": [
+      "data/sponsors.ts",
+      "components/Sponsors.tsx",
+      "docs/SPONSORS.md"
+    ],
+    "tests": [
+      "tests/kenari-sponsor.test.js"
+    ]
+  },
+  {
+    "id": "PL-KENARI-SPONSOR-ASSET-SVG-001",
+    "purpose": "Keep the official vector lockup as reference for future asset refreshes while PNG stays the rendering source.",
+    "domain": "site-assets",
+    "targetFile": "public/brand/kenari-lockup.svg",
+    "entity": "kenari-lockup-vector",
+    "related": [
+      "public/brand/kenari-lockup.png",
+      "docs/SPONSORS.md"
+    ],
+    "tests": [
+      "tests/kenari-sponsor.test.js"
+    ]
+  },
+  {
+    "id": "PL-KENARI-SPONSOR-SIDECAR-001",
+    "purpose": "Describe this sidecar file so the knowledge gate accepts the binary sponsor assets it annotates.",
+    "domain": "site-assets",
+    "targetFile": "engineering/zettly-code-sidecars/kenari-sponsor-assets.json",
+    "entity": "kenari-sponsor-assets",
+    "related": [
+      "PL-KENARI-SPONSOR-ASSET-LOCKUP-001",
+      "PL-KENARI-SPONSOR-ASSET-MARK-001",
+      "PL-KENARI-SPONSOR-ASSET-SVG-001"
+    ],
+    "tests": [
+      "tests/kenari-sponsor.test.js"
+    ]
+  },
+  {
+    "id": "PL-KENARI-SPONSOR-GITIGNORE-001",
+    "purpose": "Keep the generated local Zettly Code knowledge graph out of the repository and commit gate.",
+    "domain": "tooling",
+    "targetFile": ".gitignore",
+    "entity": ".gitignore",
+    "related": [
+      "PL-KENARI-SPONSOR-SIDECAR-001"
+    ],
+    "tests": [
+      "tests/kenari-sponsor.test.js"
+    ]
+  }
+]

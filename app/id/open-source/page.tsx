@@ -2,8 +2,14 @@
 
 import { useMemo, useState } from 'react'
 import SiteShell from '../../../components/SiteShell'
+import { SponsorCard } from '../../../components/Sponsors'
 import { Container, PageHero, SectionHeading } from '../../../components/ui'
 import { trackProjectIndexId } from '../../../data/site-content'
+
+/**
+ * @zettly-code PL-KENARI-SPONSOR-OSS-ID-001
+ * @purpose Render the kenari grant acknowledgement on the Indonesian open-source page and keep project cards from overflowing on phones.
+ */
 
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
@@ -209,7 +215,7 @@ export default function IndonesianOpenSourcePage() {
           )}
 
           {filtered.map((project) => (
-            <article key={project.name} className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+            <article key={project.name} className="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
                 <div>
                   <div className="flex flex-wrap gap-2">
@@ -304,6 +310,10 @@ export default function IndonesianOpenSourcePage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section id="sponsors" className="mt-16 sm:mt-24">
+          <SponsorCard locale="id" />
         </section>
       </Container>
     </SiteShell>
