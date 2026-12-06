@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.6](https://github.com/programinglive/programinglive/compare/v0.2.5...v0.2.6) (2026-12-06)
+
+
+### ✨ Features
+
+* **site:** add kenari grant sponsor acknowledgement ([2fab8bf](https://github.com/programinglive/programinglive/commit/2fab8bfb8c54d0d9d612ed1b2257a04e02c120e9))
+* **site:** merge kenari grant sponsor acknowledgement ([6629ae5](https://github.com/programinglive/programinglive/commit/6629ae5d469e83c2ebaea84b8052de569134d81b))
+
 ### [0.2.5](https://github.com/programinglive/programinglive/compare/v0.1.14...v0.2.5) (2026-11-21)
 
 
