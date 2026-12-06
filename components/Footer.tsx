@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import { SponsorFooterCredit } from './Sponsors'
+
+/**
+ * @zettly-code PL-KENARI-SPONSOR-FOOTER-001
+ * @purpose Show the compact kenari sponsor credit in the site footer for every bilingual page.
+ */
 
 const groupsEn = [
   { title: 'Platform', links: [['Programs', '/programs'], ['Learn', '/learn'], ['Open Source', '/open-source'], ['Roadmap', '/roadmap']] },
@@ -27,6 +33,7 @@ export default function Footer({ locale = 'en' }: { locale?: 'en' | 'id' }) {
               : 'Building pathways from learning to opportunity through accessible technology education.'}
           </p>
           <a className="mt-5 inline-flex font-semibold text-cyan-800 hover:text-cyan-950" href="mailto:creative@programinglive.com">creative@programinglive.com</a>
+          <SponsorFooterCredit locale={locale} />
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {groups.map((group) => (

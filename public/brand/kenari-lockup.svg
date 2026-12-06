@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 28" fill="none" role="img" aria-label="kenari">
+  <!-- Canonical Bata lockup: lowercase "kenari" wordmark in ink (#241F1B),
+       Archivo 800, immediately followed by a tight brick (#B5362A) square accent
+       (persegi), baseline-aligned. No gap between word and dot. The word is never brick. -->
+  <text x="0" y="21" font-family="Archivo, system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#241F1B">kenari</text>
+  <rect x="61" y="17.5" width="3.5" height="3.5" fill="#B5362A"/>
+</svg>

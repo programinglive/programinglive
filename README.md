@@ -11,8 +11,19 @@ ProgramingLive is an open learning and technology education platform building pa
 - **Public roadmap and development bulletin** shared with Discord.
 - **Synthetic production pilot** covering learner, institution, funder, and contributor journeys.
 - **Dedicated legal pages** for Privacy, Community Guidelines, and Terms of Service.
-- **Sponsors section** driven by brand-compliant SVG assets.
+- **Sponsor acknowledgements** for kenari, rendered from official media-kit assets with bilingual copy and links to the open-source grant program.
 - **Automated release workflow** powered by `@programinglive/commiter`.
+
+## Sponsor acknowledgements
+
+ProgramingLive credits **kenari** for supporting this open-source work through the [kenari Grant](https://grant.kenari.id/) program. The acknowledgement appears on both homepages, both open-source pages, and in the footer.
+
+- Sponsor copy lives in `data/sponsors.ts`.
+- The reusable card and footer credit live in `components/Sponsors.tsx`.
+- Official logo files live in `public/brand/` and are used unmodified.
+- Brand rules from the [kenari media kit](https://kenari.id/docs/media-kit) apply: lowercase `kenari` wordmark, ink `#241F1B` with brick `#B5362A`, flat colors, no gradients or recoloring, and clear space around the logo.
+
+See [docs/SPONSORS.md](./docs/SPONSORS.md) before adding or editing a sponsor.
 
 ## Getting Started
 

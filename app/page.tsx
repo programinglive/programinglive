@@ -1,7 +1,13 @@
 import SiteShell from '../components/SiteShell'
+import { SponsorCard } from '../components/Sponsors'
 import { ButtonLink, Container, Eyebrow, SectionHeading, StatusBadge } from '../components/ui'
 import { approachSteps, impactFunnel, learnerLevels, partnerCategories, programs } from '../data/site-content'
 import developmentProgress from '../data/development-progress.json'
+
+/**
+ * @zettly-code PL-KENARI-SPONSOR-HOME-001
+ * @purpose Place the kenari sponsor acknowledgement on the English homepage between partnerships and the roadmap bulletin.
+ */
 
 export default function HomePage() {
   const completed = developmentProgress.goals.reduce((total, goal) => total + goal.completed, 0)
@@ -112,6 +118,12 @@ export default function HomePage() {
             {partnerCategories.map((category) => <article key={category.title} className="rounded-2xl border border-slate-200 p-5"><h3 className="font-semibold">{category.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{category.description}</p></article>)}
           </div>
           <div className="mt-8"><ButtonLink href="/partners">Become a Partner</ButtonLink></div>
+        </Container>
+      </section>
+
+      <section id="sponsors" className="py-16 sm:py-20">
+        <Container>
+          <SponsorCard locale="en" />
         </Container>
       </section>
 
