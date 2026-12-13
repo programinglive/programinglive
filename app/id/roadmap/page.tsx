@@ -3,6 +3,11 @@ import SiteShell from '../../../components/SiteShell'
 import { Container, PageHero, StatusBadge } from '../../../components/ui'
 import developmentProgress from '../../../data/development-progress.json'
 
+/**
+ * @zettly-code PL-ROADMAP-ID-PAGE-001
+ * @purpose Render all roadmap progress fields in Indonesian on the localized roadmap route.
+ */
+
 export const metadata: Metadata = {
   title: 'Roadmap Publik',
   description: 'Rencana kerja produk dan program ProgramingLive yang telah selesai, sedang dikerjakan, dan direncanakan.',
@@ -22,7 +27,7 @@ export default function IndonesianRoadmapPage() {
       <PageHero
         eyebrow="Roadmap publik"
         title="Apa yang sudah selesai, sedang berjalan, dan rencana berikutnya"
-        description={`Terakhir diperbarui ${developmentProgress.updatedAt}. Roadmap ini disusun secara jujur berdasarkan bukti verifikasi: rencana masa depan tidak ditampilkan seolah-olah sudah selesai.`}
+        description={`Terakhir diperbarui ${developmentProgress.updatedAtId}. Roadmap ini disusun secara jujur berdasarkan bukti verifikasi: rencana masa depan tidak ditampilkan seolah-olah sudah selesai.`}
       />
       <Container className="py-14 sm:py-20">
         <section>
@@ -33,11 +38,11 @@ export default function IndonesianRoadmapPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-cyan-700">{goal.priority}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-slate-900">{goal.title}</h3>
+                    <h3 className="mt-2 text-lg font-semibold text-slate-900">{goal.titleId}</h3>
                   </div>
-                  <StatusBadge status={goal.status as 'Complete' | 'In progress' | 'Planned'} />
+                  <StatusBadge status={goal.statusId as 'Selesai' | 'Sedang berjalan' | 'Direncanakan'} />
                 </div>
-                <p className="mt-4 text-sm leading-6 text-slate-600">{goal.summary}</p>
+                <p className="mt-4 text-sm leading-6 text-slate-600">{goal.summaryId}</p>
                 <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
                   <div className="h-full bg-cyan-700" style={{ width: `${Math.round((goal.completed / goal.total) * 100)}%` }} />
                 </div>
@@ -65,9 +70,9 @@ export default function IndonesianRoadmapPage() {
 
         <section className="mt-16 rounded-3xl bg-slate-950 p-8 text-white">
           <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Fokus saat ini</p>
-          <p className="mt-3 text-xl font-semibold">{developmentProgress.currentFocus}</p>
+          <p className="mt-3 text-xl font-semibold">{developmentProgress.currentFocusId}</p>
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-slate-400">Langkah berikutnya</p>
-          <p className="mt-2 text-slate-200">{developmentProgress.nextUp}</p>
+          <p className="mt-2 text-slate-200">{developmentProgress.nextUpId}</p>
           <a
             href={developmentProgress.roadmapUrl}
             target="_blank"

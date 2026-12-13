@@ -29,17 +29,19 @@ Exit criteria: a new learner can start from the landing page, finish the first m
 
 ## P2 — Turn Indonesia Emas 2045 into an actionable program
 
-Status: complete.
+Status: in progress.
 
 - [x] Replace the countdown-only experience with a concrete program brief: target learners, goals, activities, timeline, and participation steps.
-- [x] Start with one small pilot project tied to a real Indonesian community or business need.
+- [ ] Start with one small pilot project tied to a real Indonesian community or business need.
 - [x] Publish the work, learning materials, and outcomes openly; obtain consent before featuring participants.
 
-Exit criteria: a visitor can join or contribute to a real pilot rather than only read a campaign message.
+Exit criteria: a visitor can join or contribute to a documented real pilot rather than only read a campaign message. The first concrete pilot is still being scoped, so P2 remains in progress.
 
 ## P3 — Make open-source contribution welcoming and accurate
 
 Status: complete.
+
+The completed checklist covers the foundational contribution resources and project index. The separate Open Source Pathway program shown on the Programs page remains in development and is not presented as a launched cohort.
 
 - [x] Keep project descriptions, canonical repository URLs, installation instructions, and contribution guides synchronized.
 - [x] Mark beginner-friendly issues and document a tested local setup for each featured repository.
