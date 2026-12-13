@@ -1,72 +1,99 @@
 {
-  "updatedAt": "November 10, 2026",
-  "currentFocus": "P7 Blogspot archive migration is complete: 227 posts publish to /id/blog, legacy permalinks 301-redirect, and two near-duplicate pairs merge into canonical posts.",
-  "nextUp": "Cut the tagged release carrying P7, point blog.programinglive.com DNS at the Netlify site, and retire the Blogger property.",
+  "updatedAt": "December 13, 2026",
+  "updatedAtId": "13 Desember 2026",
+  "currentFocus": "Define the first 2027 school or community pilot while the concrete Indonesia Emas 2045 pilot is still being scoped.",
+  "currentFocusId": "Menentukan cakupan pilot sekolah atau komunitas pertama untuk 2027; pilot konkret Indonesia Emas 2045 masih dirumuskan.",
+  "nextUp": "Confirm the 2027 school or community pilot scope, learner outcome, track, partner criteria, and mentor capacity.",
+  "nextUpId": "Tentukan cakupan pilot sekolah atau komunitas 2027, hasil belajar, jalur program, kriteria mitra, dan kapasitas mentor.",
   "roadmapUrl": "https://github.com/programinglive/programinglive/blob/main/docs/IMPLEMENTATION_ROADMAP.md",
   "goals": [
     {
       "priority": "P0",
       "title": "Trustworthy foundations",
+      "titleId": "Fondasi yang tepercaya",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 6,
       "total": 6,
-      "summary": "Production source, links, tests, and the tagged Netlify release are verified."
+      "summary": "Production source, links, tests, and the tagged Netlify release are verified.",
+      "summaryId": "Sumber produksi, tautan, pengujian, dan rilis Netlify bertag telah diverifikasi."
     },
     {
       "priority": "P1",
       "title": "Complete beginner journey",
+      "titleId": "Jalur belajar pemula yang lengkap",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 5,
       "total": 5,
-      "summary": "The free four-lesson track, labs, starter files, capstone, help path, and consented progress tracking are verified."
+      "summary": "The free four-lesson track, labs, starter files, capstone, help path, and consented progress tracking are verified.",
+      "summaryId": "Jalur gratis empat pelajaran, lab, berkas awal, proyek akhir, jalur bantuan, dan pelacakan kemajuan berbasis persetujuan telah diverifikasi."
     },
     {
       "priority": "P2",
       "title": "Indonesia Emas 2045 pilot",
-      "status": "Complete",
-      "completed": 3,
+      "titleId": "Pilot Indonesia Emas 2045",
+      "status": "In progress",
+      "statusId": "Sedang berjalan",
+      "completed": 2,
       "total": 3,
-      "summary": "The campaign is transformed into a concrete program brief, MSME/community pilot project, and public participation path."
+      "summary": "The program brief and participation path are published; the first concrete community pilot is still being scoped.",
+      "summaryId": "Brief program dan jalur partisipasi telah dipublikasikan; pilot komunitas konkret pertama masih dirumuskan."
     },
     {
       "priority": "P3",
       "title": "Welcoming open source",
+      "titleId": "Kontribusi open source yang ramah",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 3,
       "total": 3,
-      "summary": "Beginner-ready project curation, tested local setups, contribution guides, and the learning-track-to-repository index are verified."
+      "summary": "Foundational project curation, tested setups, contribution guides, and the track-to-repository index are verified; the dedicated Open Source Pathway program remains in development.",
+      "summaryId": "Kurasi proyek dasar, penyiapan lokal teruji, panduan kontribusi, dan indeks jalur belajar ke repositori telah diverifikasi; program Jalur Open Source khusus masih dikembangkan."
     },
     {
       "priority": "P4",
       "title": "Creator and community operations",
+      "titleId": "Operasional kreator dan komunitas",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 3,
       "total": 3,
-      "summary": "Bi-weekly editorial cadence, learning-track curriculum articles, GitHub Discussions feedback paths, and consent-first showcase rules are operational."
+      "summary": "Bi-weekly editorial cadence, learning-track curriculum articles, GitHub Discussions feedback paths, and consent-first showcase rules are operational.",
+      "summaryId": "Jadwal editorial dua mingguan, artikel kurikulum jalur belajar, kanal umpan balik GitHub Discussions, dan aturan publikasi berbasis persetujuan telah berjalan."
     },
     {
       "priority": "P5",
       "title": "Measure meaningful outcomes",
+      "titleId": "Mengukur hasil yang bermakna",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 3,
       "total": 3,
-      "summary": "Monthly outcome review cycle, continuous curriculum tuning, CTA integrity governance, and strict data boundary policies are fully operational."
+      "summary": "Monthly outcome review cycle, continuous curriculum tuning, CTA integrity governance, and strict data boundary policies are fully operational.",
+      "summaryId": "Siklus tinjauan hasil bulanan, penyempurnaan kurikulum, tata kelola integritas ajakan bertindak, dan kebijakan pemisahan data telah berjalan."
     },
     {
       "priority": "P6",
       "title": "Institutional-grade web experience",
+      "titleId": "Pengalaman web setara institusi",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 9,
       "total": 9,
-      "summary": "The new positioning, dual-audience experience, core information architecture, design system, trust foundations, bilingual route parity, production pilot bot, terminology validation, and user journey testing are verified."
+      "summary": "The new positioning, dual-audience experience, core information architecture, design system, trust foundations, bilingual route parity, production pilot bot, terminology validation, and user journey testing are verified.",
+      "summaryId": "Pemosisian baru, pengalaman dua audiens, arsitektur informasi inti, sistem desain, fondasi kepercayaan, paritas rute bilingual, bot pilot produksi, validasi istilah, dan pengujian alur pengguna telah diverifikasi."
     },
     {
       "priority": "P7",
       "title": "Blogspot archive migration",
+      "titleId": "Migrasi arsip Blogspot",
       "status": "Complete",
+      "statusId": "Selesai",
       "completed": 4,
       "total": 4,
-      "summary": "All 229 legacy posts imported into the /id/blog library with self-hosted images and 301 redirects; two curated near-duplicate pairs merged into canonical posts; 227 final routes are SSG, sitemap-covered, and test-verified."
+      "summary": "All 229 legacy posts imported into the /id/blog library with self-hosted images and 301 redirects; two curated near-duplicate pairs merged into canonical posts; 227 final routes are SSG, sitemap-covered, and test-verified.",
+      "summaryId": "Sebanyak 229 artikel lama diimpor ke pustaka /id/blog dengan gambar yang dihosting sendiri dan redirect 301; dua pasang artikel yang hampir duplikat digabungkan; 227 rute akhir telah dibuat statis, tercantum di sitemap, dan lulus pengujian."
     }
   ]
 }

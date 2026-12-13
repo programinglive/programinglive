@@ -16,6 +16,11 @@ import developmentProgress from '../../data/development-progress.json'
  * @purpose Place the Indonesian kenari sponsor acknowledgement on the /id homepage between partnerships and the roadmap bulletin.
  */
 
+/**
+ * @zettly-code PL-ROADMAP-ID-HOME-PROGRESS-001
+ * @purpose Render localized roadmap progress summaries on the Indonesian homepage.
+ */
+
 export const metadata: Metadata = {
   title: 'Membangun Jalur dari Belajar Menuju Kesempatan',
   description:
@@ -217,7 +222,7 @@ export default function IndonesianHomePage() {
                 <Eyebrow dark>Buletin pengembangan publik</Eyebrow>
                 <h2 className="mt-3 text-3xl font-semibold tracking-tight">Rencana, status, dan keputusan selanjutnya terbuka untuk umum.</h2>
                 <p className="mt-4 leading-7 text-slate-300">
-                  Diperbarui {developmentProgress.updatedAt}. Website dan buletin Discord merujuk pada sumber roadmap yang sama.
+                  Diperbarui {developmentProgress.updatedAtId}. Website dan buletin Discord merujuk pada sumber roadmap yang sama.
                 </p>
                 <div className="mt-7 rounded-2xl border border-white/10 bg-white/5 p-5">
                   <div className="flex items-end justify-between">
@@ -242,8 +247,8 @@ export default function IndonesianHomePage() {
                       <p className="text-xs font-bold text-cyan-300">{goal.priority}</p>
                       <span className="text-xs text-slate-400">{goal.completed}/{goal.total}</span>
                     </div>
-                    <h3 className="mt-2 font-semibold">{goal.title}</h3>
-                    <p className="mt-2 text-sm leading-5 text-slate-300">{goal.summary}</p>
+                    <h3 className="mt-2 font-semibold">{goal.titleId}</h3>
+                    <p className="mt-2 text-sm leading-5 text-slate-300">{goal.summaryId}</p>
                   </article>
                 ))}
               </div>
@@ -251,11 +256,11 @@ export default function IndonesianHomePage() {
             <div className="grid border-t border-white/10 bg-black/20 md:grid-cols-2">
               <div className="p-6 sm:px-10">
                 <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Fokus saat ini</p>
-                <p className="mt-2 text-sm text-slate-200">{developmentProgress.currentFocus}</p>
+                <p className="mt-2 text-sm text-slate-200">{developmentProgress.currentFocusId}</p>
               </div>
               <div className="border-t border-white/10 p-6 sm:px-10 md:border-l md:border-t-0">
                 <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">Langkah berikutnya</p>
-                <p className="mt-2 text-sm text-slate-200">{developmentProgress.nextUp}</p>
+                <p className="mt-2 text-sm text-slate-200">{developmentProgress.nextUpId}</p>
               </div>
             </div>
           </div>

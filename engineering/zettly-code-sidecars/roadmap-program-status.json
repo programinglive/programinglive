@@ -1,0 +1,48 @@
+[
+  {
+    "id": "PL-ROADMAP-PROGRESS-001",
+    "purpose": "Keep the shared bilingual roadmap and development bulletin aligned with verified milestone evidence and the next approved planning decision.",
+    "domain": "roadmap-content",
+    "targetFile": "data/development-progress.json",
+    "entity": "development-progress",
+    "related": [
+      "app/roadmap/page.tsx",
+      "app/id/roadmap/page.tsx",
+      "app/page.tsx",
+      "app/id/page.tsx",
+      "scripts/post-development-bulletin.cjs"
+    ],
+    "tests": [
+      "tests/roadmap-progress.test.js",
+      "tests/links.test.js"
+    ]
+  },
+  {
+    "id": "PL-INDONESIA-EMAS-STATUS-001",
+    "purpose": "Show Indonesia Emas 2045 as in development until evidence confirms the first concrete community pilot is running, in both locales.",
+    "domain": "program-content",
+    "targetFile": "data/site-content.ts",
+    "entity": "indonesia-emas-2045-program",
+    "related": [
+      "app/programs/page.tsx",
+      "app/id/programs/page.tsx"
+    ],
+    "tests": [
+      "tests/roadmap-progress.test.js"
+    ]
+  },
+  {
+    "id": "PL-ROADMAP-PROGRAM-STATUS-SIDECAR-001",
+    "purpose": "Describe the roadmap and program status sidecar records for the repository code knowledge index.",
+    "domain": "tooling",
+    "targetFile": "engineering/zettly-code-sidecars/roadmap-program-status.json",
+    "entity": "roadmap-program-status-sidecar",
+    "related": [
+      "data/development-progress.json",
+      "data/site-content.ts"
+    ],
+    "tests": [
+      "tests/roadmap-progress.test.js"
+    ]
+  }
+]
