@@ -3,6 +3,17 @@ import SiteShell from '../../components/SiteShell'
 import { Container, PageHero, StatusBadge } from '../../components/ui'
 import developmentProgress from '../../data/development-progress.json'
 
+/**
+ * @zettly-code PL-ROADMAP-PAGE-001
+ * @purpose Render current public roadmap progress from the shared development progress data.
+ * @bug-fix Production Roadmap responses kept returning the previous P3 count after the v0.2.8 deploy.
+ * @root-cause The page used default static full-route caching and Netlify returned a stale durable-cache hit.
+ * @fix Render the route on each request so both locales use the progress data from the active release.
+ * @tests tests/roadmap-progress.test.js
+ */
+
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = { title: 'Public Roadmap', description: 'Completed, in-progress, and planned ProgramingLive product and program work.' }
 
 const timeline = [
