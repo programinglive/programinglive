@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.9](https://github.com/programinglive/programinglive/compare/v0.2.8...v0.2.9) (2026-12-13)
+
+
+### 🐛 Bug Fixes
+
+* **roadmap:** bypass stale cache for progress pages ([31d5803](https://github.com/programinglive/programinglive/commit/31d5803a562c0f8e51ac634978262d8706e7ecb1))
+
 ### [0.2.8](https://github.com/programinglive/programinglive/compare/v0.2.7...v0.2.8) (2026-12-13)
 
 
