@@ -85,6 +85,13 @@ test('Indonesian homepage and roadmap render localized progress data', () => {
   assert.doesNotMatch(indonesianRoadmapPage, /developmentProgress\.(?:updatedAt|currentFocus|nextUp)(?!Id)/)
 })
 
+test('English and Indonesian roadmap routes bypass stale full-route cache', () => {
+  assert.match(englishRoadmapPage, /export const dynamic = ['"]force-dynamic['"]/, 'English roadmap must render current progress per request')
+  assert.match(indonesianRoadmapPage, /export const dynamic = ['"]force-dynamic['"]/, 'Indonesian roadmap must render current progress per request')
+  assert.equal(goalsByPriority.P3.completed, 3)
+  assert.equal(goalsByPriority.P3.total, 6)
+})
+
 test('roadmap and bulletin milestone counts remain consistent', () => {
   const completed = progress.goals.reduce((sum, goal) => sum + goal.completed, 0)
   const total = progress.goals.reduce((sum, goal) => sum + goal.total, 0)

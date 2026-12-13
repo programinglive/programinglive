@@ -5,8 +5,14 @@ import developmentProgress from '../../../data/development-progress.json'
 
 /**
  * @zettly-code PL-ROADMAP-ID-PAGE-001
- * @purpose Render all roadmap progress fields in Indonesian on the localized roadmap route.
+ * @purpose Render current roadmap progress in Indonesian from the shared development progress data.
+ * @bug-fix Production Indonesian Roadmap responses kept returning the previous P3 count after the v0.2.8 deploy.
+ * @root-cause The page used default static full-route caching and Netlify returned a stale durable-cache hit.
+ * @fix Render the route on each request so it uses the progress data from the active release.
+ * @tests tests/roadmap-progress.test.js
  */
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Roadmap Publik',
