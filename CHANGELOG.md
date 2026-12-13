@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.7](https://github.com/programinglive/programinglive/compare/v0.2.6...v0.2.7) (2026-12-13)
+
+
+### 🐛 Bug Fixes
+
+* **roadmap:** reconcile pilot progress and bilingual status ([#11](https://github.com/programinglive/programinglive/issues/11)) ([c64d25a](https://github.com/programinglive/programinglive/commit/c64d25ac5014b48862f8b17085a6735133c2d680))
+
 ### [0.2.6](https://github.com/programinglive/programinglive/compare/v0.2.5...v0.2.6) (2026-12-06)
 
 
