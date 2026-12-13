@@ -18,6 +18,38 @@
     ]
   },
   {
+    "id": "PL-OSS-READINESS-STATUS-001",
+    "purpose": "Keep public P3 progress and open-source readiness claims tied to verified setup, documentation, issue, and reviewer evidence.",
+    "domain": "roadmap-content",
+    "targetFile": "data/development-progress.json",
+    "entity": "P3-open-source-readiness",
+    "@zettly-code": "PL-OSS-READINESS-STATUS-001",
+    "@purpose": "Keep public P3 progress and open-source readiness claims tied to verified evidence.",
+    "@bug-fix": "Reopen P3 items previously marked complete without per-repository setup or issue evidence.",
+    "@root-cause": "Static page-label assertions did not require setup execution records or open issue links.",
+    "@fix": "Report P3 as in progress with verified completed counts and explicit remaining readiness criteria.",
+    "@tests": [
+      "tests/roadmap-progress.test.js",
+      "tests/links.test.js"
+    ],
+    "related": [
+      "app/open-source/page.tsx",
+      "app/id/open-source/page.tsx",
+      "app/roadmap/page.tsx",
+      "app/id/roadmap/page.tsx"
+    ],
+    "rootCauseStatus": "CONFIRMED",
+    "rootCause": "Static page-label assertions did not require setup execution records, contributor guidance coverage, or open issue links.",
+    "fix": "Report only evidenced P3 criteria as complete and disclose remaining setup, guide, issue, and reviewer readiness work.",
+    "bugFixes": [
+      "PL-OSS-READINESS-STATUS-001"
+    ],
+    "tests": [
+      "tests/roadmap-progress.test.js",
+      "tests/links.test.js"
+    ]
+  },
+  {
     "id": "PL-INDONESIA-EMAS-STATUS-001",
     "purpose": "Show Indonesia Emas 2045 as in development until evidence confirms the first concrete community pilot is running, in both locales.",
     "domain": "program-content",
@@ -37,6 +69,21 @@
     "domain": "tooling",
     "targetFile": "engineering/zettly-code-sidecars/roadmap-program-status.json",
     "entity": "roadmap-program-status-sidecar",
+    "@zettly-code": "PL-ROADMAP-PROGRAM-STATUS-SIDECAR-001",
+    "@purpose": "Keep the roadmap status sidecar self-described for repository code knowledge validation.",
+    "@bug-fix": "Add valid bug-fix traceability when this sidecar is modified to reconcile roadmap status evidence.",
+    "@root-cause": "The self-describing sidecar record documented its structure but lacked bug-fix knowledge fields, so the commit gate rejected edits to the sidecar itself.",
+    "@fix": "Add confirmed root-cause, fix, bug-fix identifier, and test references to the sidecar self-annotation.",
+    "@tests": [
+      "tests/roadmap-progress.test.js",
+      "tests/links.test.js"
+    ],
+    "rootCauseStatus": "CONFIRMED",
+    "rootCause": "The self-describing sidecar record documented its structure but lacked bug-fix knowledge fields, so the commit gate rejected edits to the sidecar itself.",
+    "fix": "Add confirmed root-cause, fix, bug-fix identifier, and test references to the sidecar self-annotation.",
+    "bugFixes": [
+      "PL-ROADMAP-PROGRAM-STATUS-SIDECAR-001"
+    ],
     "related": [
       "data/development-progress.json",
       "data/site-content.ts"

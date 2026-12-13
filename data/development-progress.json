@@ -44,12 +44,12 @@
       "priority": "P3",
       "title": "Welcoming open source",
       "titleId": "Kontribusi open source yang ramah",
-      "status": "Complete",
-      "statusId": "Selesai",
+      "status": "In progress",
+      "statusId": "Sedang berjalan",
       "completed": 3,
-      "total": 3,
-      "summary": "Foundational project curation, tested setups, contribution guides, and the track-to-repository index are verified; the dedicated Open Source Pathway program remains in development.",
-      "summaryId": "Kurasi proyek dasar, penyiapan lokal teruji, panduan kontribusi, dan indeks jalur belajar ke repositori telah diverifikasi; program Jalur Open Source khusus masih dikembangkan."
+      "total": 6,
+      "summary": "Project descriptions, repository documentation links, and the learning-level index are published. Contribution guidance for every repository, tested local setups, and issue-linked beginner opportunities with confirmed reviewer support remain in progress; the dedicated Open Source Pathway program remains in development.",
+      "summaryId": "Deskripsi proyek, tautan dokumentasi repositori, dan indeks tingkat belajar telah dipublikasikan. Panduan kontribusi untuk semua repositori, setup lokal yang teruji, serta peluang pemula yang tertaut ke issue dengan dukungan reviewer terkonfirmasi masih berlangsung; program Jalur Open Source khusus juga masih dalam pengembangan."
     },
     {
       "priority": "P4",

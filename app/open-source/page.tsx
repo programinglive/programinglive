@@ -11,6 +11,15 @@ import { trackProjectIndex } from '../../data/site-content'
  * @purpose Render the kenari grant acknowledgement on the English open-source page and keep project cards from overflowing on phones.
  */
 
+/**
+ * @zettly-code PL-OSS-READINESS-EN-001
+ * @purpose Present the open-source project catalog without overstating setup, issue, or reviewer readiness.
+ * @bug-fix The page described every static setup command as tested without per-repository execution evidence.
+ * @root-cause Card labels were static and did not depend on setup records or issue links.
+ * @fix Label setup commands as unverified and describe project tasks as suggestions, not open issues.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface OpenSourceProject {
@@ -38,7 +47,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/programinglive',
     website: 'https://programinglive.com/',
     contributing: 'https://github.com/programinglive/programinglive/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/programinglive.git && cd programinglive && npm install && npm test',
+    setup: 'git clone https://github.com/programinglive/programinglive.git && cd programinglive && npm ci && npm test',
     tasks: 'Documentation review, broken link verification, copywriting clarity, and accessible semantic HTML checks.',
   },
   {
@@ -76,7 +85,7 @@ const projects: Array<OpenSourceProject> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
-    contributing: 'https://github.com/programinglive/zettly-editor#readme',
+    contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm test',
     tasks: 'Plugin extensions, mobile touch interaction improvements, and headless editor accessibility checks.',
   },
@@ -102,7 +111,7 @@ const projects: Array<OpenSourceProject> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
-    contributing: 'https://github.com/programinglive/zettly#readme',
+    contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Matrix drag-and-drop workflows, bidirectional note linking optimizations, and offline synchronization.',
   },
@@ -128,7 +137,7 @@ const projects: Array<OpenSourceProject> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
-    contributing: 'https://github.com/programinglive/dbpinball#readme',
+    contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Query runner performance, driver connections (Postgres/MySQL/SQLite), and Laravel adapter hooks.',
   },
@@ -153,7 +162,7 @@ export default function OpenSourcePage() {
       <PageHero
         eyebrow="Open source as a learning pathway"
         title="Move from structured learning into real development environments"
-        description="Learners gradually progress toward documentation, bug fixes, features, and community projects. Every project makes its objective, setup, difficulty, contribution expectations, maintainers, and status clear."
+        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. We have not verified every setup or confirmed reviewer availability; suggested tasks are not links to currently open issues."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -176,7 +185,7 @@ export default function OpenSourcePage() {
                   type="button"
                   aria-pressed={difficulty === value}
                   onClick={() => setDifficulty(value)}
-                  className={`min-h-10 rounded-full px-4 text-sm font-semibold ${
+                  className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
                     difficulty === value
                       ? 'bg-slate-950 text-white'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -234,13 +243,13 @@ export default function OpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    Contributing Guide ↗
+                    Repository docs ↗
                   </a>
                 </div>
               </div>
 
               <div className="mt-6 rounded-2xl bg-slate-950 p-4 text-slate-100">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Tested local setup</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Setup command (not verified)</p>
                 <code className="mt-2 block overflow-x-auto font-mono text-xs text-slate-200">
                   {project.setup}
                 </code>
@@ -252,11 +261,11 @@ export default function OpenSourcePage() {
                   <dd className="mt-2 text-sm text-slate-800">{project.stack}</dd>
                 </div>
                 <div className="bg-slate-50 p-4">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Beginner-friendly tasks</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Suggested contribution ideas</dt>
                   <dd className="mt-2 text-sm leading-6 text-slate-700">{project.tasks}</dd>
                 </div>
                 <div className="bg-slate-50 p-4">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Active maintainers</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Maintainer organization</dt>
                   <dd className="mt-2 text-sm text-slate-800">{project.maintainers}</dd>
                 </div>
               </dl>
@@ -269,7 +278,7 @@ export default function OpenSourcePage() {
           <SectionHeading
             eyebrow="Track-to-project index"
             title="Connecting learning levels to practical repository contributions"
-            description="Matches your current learning stage with recommended projects and scoped tasks, ensuring you never face overwhelming codebases prematurely."
+            description="Match your learning stage to repository and task suggestions. Check each repository for current issue availability before starting; suggestions here are not open-issue links."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {trackProjectIndex.map((item) => (
@@ -281,7 +290,7 @@ export default function OpenSourcePage() {
                     href={item.repository}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-semibold text-cyan-800 hover:text-cyan-950"
+                    className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-semibold text-cyan-800 hover:text-cyan-950"
                   >
                     View repo ↗
                   </a>

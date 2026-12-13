@@ -39,15 +39,18 @@ Exit criteria: a visitor can join or contribute to a documented real pilot rathe
 
 ## P3 — Make open-source contribution welcoming and accurate
 
-Status: complete.
+Status: in progress.
 
-The completed checklist covers the foundational contribution resources and project index. The separate Open Source Pathway program shown on the Programs page remains in development and is not presented as a launched cohort.
+The project directory, canonical repository links, repository-document links, and track index are published. Setup checks, contributor guidance for every featured repository, and issue-linked beginner tasks with confirmed reviewer availability are not yet verified. The separate Open Source Pathway program shown on the Programs page also remains in development and is not presented as a launched cohort.
 
-- [x] Keep project descriptions, canonical repository URLs, installation instructions, and contribution guides synchronized.
-- [x] Mark beginner-friendly issues and document a tested local setup for each featured repository.
-- [x] Publish a simple project index that links learning tracks to relevant repositories and practical tasks.
+- [x] Keep project descriptions and canonical repository URLs aligned with the official project sources.
+- [x] Link to available contribution files or repository READMEs, and label each destination accurately.
+- [ ] Provide contribution guidance for every featured repository, including a documented path for projects currently linking only to a general README.
+- [ ] Run and record the local setup for every featured repository.
+- [ ] Link scoped beginner issues and confirm maintainer or reviewer availability before presenting them as current opportunities.
+- [x] Publish a project index connecting learning levels to relevant repositories and suggested practical tasks.
 
-Exit criteria: a first-time contributor can choose a project, run it locally, and make a small documented contribution.
+Exit criteria: a first-time contributor can choose a project, follow verified setup and contribution guidance, and find a scoped task with confirmed review support. P3 remains in progress until the three outstanding criteria are evidenced.
 
 ## P4 — Operationalize Creator Studio and community collaboration
 
