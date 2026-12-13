@@ -159,22 +159,41 @@ test('production pilot covers learner and institutional journeys and reports to 
   assert.ok(siteBrowserPilot.includes('/id'))
 })
 
-test('open-source contribution pathway provides beginner projects, tested setup, and track index', async () => {
+test('open-source catalog distinguishes setup commands and task suggestions from verified readiness', async () => {
   const idOpenSource = await readFile(new URL('../app/id/open-source/page.tsx', import.meta.url), 'utf8')
 
-  // 1. Beginner-friendly project exists
+  // 1. Project difficulty remains distinct from issue-level readiness
   assert.ok(openSourcePage.includes("difficulty: 'Beginner'"))
   assert.ok(idOpenSource.includes("difficulty: 'Beginner'"))
   assert.ok(openSourcePage.includes('ProgramingLive Portal & Docs'))
   assert.ok(idOpenSource.includes('ProgramingLive Portal & Dokumentasi'))
 
-  // 2. Tested local setup instructions and contribution guides are present
-  assert.ok(openSourcePage.includes('Tested local setup'))
+  // 2. Setup commands and repository documentation are labeled accurately
+  assert.ok(openSourcePage.includes('Setup command (not verified)'))
+  assert.ok(!openSourcePage.includes('Tested local setup'))
+  assert.ok(idOpenSource.includes('Perintah setup (belum diverifikasi)'))
+  assert.ok(!idOpenSource.includes('Panduan Penyiapan Lokal Teruji'))
+  assert.ok(openSourcePage.includes('Repository docs ↗'))
+  assert.ok(idOpenSource.includes('Dokumentasi repositori ↗'))
+  for (const repository of ['programinglive', 'commiter', 'zettly-editor', 'zettly', 'dbpinball']) {
+    const guide = `https://github.com/programinglive/${repository}/blob/main/CONTRIBUTING.md`
+    assert.ok(openSourcePage.includes(guide), `Missing contribution guide link: ${repository}`)
+    assert.ok(idOpenSource.includes(guide), `Missing Indonesian contribution guide link: ${repository}`)
+  }
+  assert.ok(openSourcePage.includes('https://github.com/programinglive/belajar#readme'))
+  assert.ok(idOpenSource.includes('https://github.com/programinglive/windows-gaming-dev-toolkit#readme'))
+  assert.ok(openSourcePage.includes('Suggested contribution ideas'))
+  assert.ok(idOpenSource.includes('Ide kontribusi yang disarankan'))
+  assert.ok(openSourcePage.includes('suggested tasks are not links to currently open issues'))
+  assert.ok(idOpenSource.includes('tugas yang disarankan bukan tautan issue yang sedang terbuka'))
+  assert.ok(openSourcePage.includes('min-h-11 rounded-full px-4 text-sm font-semibold'))
+  assert.ok(idOpenSource.includes('min-h-11 rounded-full px-4 text-sm font-semibold'))
+  assert.ok(openSourcePage.includes('inline-flex min-h-11 items-center rounded-full px-3 text-xs'))
+  assert.ok(idOpenSource.includes('inline-flex min-h-11 items-center rounded-full px-3 text-xs'))
   assert.ok(openSourcePage.includes('CONTRIBUTING.md'))
-  assert.ok(idOpenSource.includes('Panduan Penyiapan Lokal Teruji'))
   assert.ok(idOpenSource.includes('CONTRIBUTING.md'))
 
-  // 3. Track-to-project index connects learning stages to practical tasks
+  // 3. Track-to-project index remains available in both locales
   assert.ok(openSourcePage.includes('id="track-index"'))
   assert.ok(openSourcePage.includes('trackProjectIndex'))
   assert.ok(idOpenSource.includes('id="track-index"'))

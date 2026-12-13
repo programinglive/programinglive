@@ -11,6 +11,15 @@ import { trackProjectIndexId } from '../../../data/site-content'
  * @purpose Render the kenari grant acknowledgement on the Indonesian open-source page and keep project cards from overflowing on phones.
  */
 
+/**
+ * @zettly-code PL-OSS-READINESS-ID-001
+ * @purpose Present the open-source project catalog without overstating setup, issue, or reviewer readiness.
+ * @bug-fix The page described every static setup command as tested without per-repository execution evidence.
+ * @root-cause Card labels were static and did not depend on setup records or issue links.
+ * @fix Label setup commands as unverified and describe project tasks as suggestions, not open issues.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface ProjectItem {
@@ -81,7 +90,7 @@ const projects: Array<ProjectItem> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
-    contributing: 'https://github.com/programinglive/zettly-editor#readme',
+    contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm test',
     tasks: 'Ekstensi plugin, peningkatan interaksi sentuh di ponsel, dan pengujian aksesibilitas editor headless.',
   },
@@ -109,7 +118,7 @@ const projects: Array<ProjectItem> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
-    contributing: 'https://github.com/programinglive/zettly#readme',
+    contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Alur kerja drag-and-drop matriks, optimasi tautan dua arah, dan sinkronisasi luring (offline).',
   },
@@ -137,7 +146,7 @@ const projects: Array<ProjectItem> = [
     maintainers: 'ProgramingLive',
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
-    contributing: 'https://github.com/programinglive/dbpinball#readme',
+    contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Peningkatan performa query runner, koneksi driver (Postgres/MySQL/SQLite), dan adapter hook Laravel.',
   },
@@ -171,7 +180,7 @@ export default function IndonesianOpenSourcePage() {
       <PageHero
         eyebrow="Open source sebagai jalur pembelajaran"
         title="Beralih dari pembelajaran terstruktur ke lingkungan pengembangan nyata"
-        description="Pelajar berkembang secara bertahap menuju kontribusi dokumentasi, perbaikan bug, pengembangan fitur, dan proyek komunitas. Setiap proyek menguraikan tujuan, panduan instalasi, tingkat kesulitan, ekspektasi kontribusi, pemelihara, dan status operasional secara transparan."
+        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Belum semua setup diverifikasi dan ketersediaan reviewer belum dikonfirmasi; tugas yang disarankan bukan tautan issue yang sedang terbuka."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -194,7 +203,7 @@ export default function IndonesianOpenSourcePage() {
                   type="button"
                   aria-pressed={difficulty === value}
                   onClick={() => setDifficulty(value)}
-                  className={`min-h-10 rounded-full px-4 text-sm font-semibold ${
+                  className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
                     difficulty === value
                       ? 'bg-slate-950 text-white'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -252,13 +261,13 @@ export default function IndonesianOpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    Panduan Kontribusi ↗
+                    Dokumentasi repositori ↗
                   </a>
                 </div>
               </div>
 
               <div className="mt-6 rounded-2xl bg-slate-950 p-4 text-slate-100">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Panduan Penyiapan Lokal Teruji</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Perintah setup (belum diverifikasi)</p>
                 <code className="mt-2 block overflow-x-auto font-mono text-xs text-slate-200">
                   {project.setup}
                 </code>
@@ -270,11 +279,11 @@ export default function IndonesianOpenSourcePage() {
                   <dd className="mt-2 text-sm text-slate-800">{project.stack}</dd>
                 </div>
                 <div className="bg-slate-50 p-4">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Tugas ramah pemula</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Ide kontribusi yang disarankan</dt>
                   <dd className="mt-2 text-sm leading-6 text-slate-700">{project.tasks}</dd>
                 </div>
                 <div className="bg-slate-50 p-4">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Pengelola aktif</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Organisasi pemelihara</dt>
                   <dd className="mt-2 text-sm text-slate-800">{project.maintainers}</dd>
                 </div>
               </dl>
@@ -287,7 +296,7 @@ export default function IndonesianOpenSourcePage() {
           <SectionHeading
             eyebrow="Indeks Jalur Belajar ke Repositori"
             title="Menghubungkan tingkat kemampuan dengan tugas kontribusi nyata"
-            description="Mencocokkan tahap belajar Anda saat ini dengan proyek dan tugas terarah yang sesuai, sehingga Anda tidak kewalahan menghadapi kode proyek yang terlalu rumit."
+            description="Cocokkan tahap belajar dengan saran repositori dan tugas. Periksa issue terbaru di setiap repositori sebelum mulai; saran di sini bukan tautan issue terbuka."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {trackProjectIndexId.map((item) => (
@@ -299,7 +308,7 @@ export default function IndonesianOpenSourcePage() {
                     href={item.repository}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-semibold text-cyan-800 hover:text-cyan-950"
+                    className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-semibold text-cyan-800 hover:text-cyan-950"
                   >
                     Buka repo ↗
                   </a>
