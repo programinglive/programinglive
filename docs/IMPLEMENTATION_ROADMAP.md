@@ -39,18 +39,18 @@ Exit criteria: a visitor can join or contribute to a documented real pilot rathe
 
 ## P3 — Make open-source contribution welcoming and accurate
 
-Status: in progress.
+Status: complete.
 
-The project directory, canonical repository links, repository-document links, and track index are published. Setup checks, contributor guidance for every featured repository, and issue-linked beginner tasks with confirmed reviewer availability are not yet verified. The separate Open Source Pathway program shown on the Programs page also remains in development and is not presented as a launched cohort.
+The project directory, canonical repository links, repository-document links, and track index are published. Contribution guidance now exists in every featured repository, every local setup is executed and recorded, and every featured repository links a scoped beginner issue with confirmed maintainer review. The separate Open Source Pathway program shown on the Programs page remains in development and is not presented as a launched cohort.
 
 - [x] Keep project descriptions and canonical repository URLs aligned with the official project sources.
 - [x] Link to available contribution files or repository READMEs, and label each destination accurately.
-- [ ] Provide contribution guidance for every featured repository, including a documented path for projects currently linking only to a general README.
-- [ ] Run and record the local setup for every featured repository.
-- [ ] Link scoped beginner issues and confirm maintainer or reviewer availability before presenting them as current opportunities.
+- [x] Provide contribution guidance for every featured repository, including a documented path for projects currently linking only to a general README.
+- [x] Run and record the local setup for every featured repository.
+- [x] Link scoped beginner issues and confirm maintainer or reviewer availability before presenting them as current opportunities.
 - [x] Publish a project index connecting learning levels to relevant repositories and suggested practical tasks.
 
-Exit criteria: a first-time contributor can choose a project, follow verified setup and contribution guidance, and find a scoped task with confirmed review support. P3 remains in progress until the three outstanding criteria are evidenced.
+Exit criteria: a first-time contributor can choose a project, follow verified setup and contribution guidance, and find a scoped task with confirmed review support. All three outstanding criteria are evidenced: contribution guidance in every featured repository, recorded setups for all eight repositories, and linked beginner issues with confirmed maintainer review.
 
 ## P4 — Operationalize Creator Studio and community collaboration
 
