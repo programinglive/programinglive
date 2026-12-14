@@ -169,9 +169,9 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(idOpenSource.includes('ProgramingLive Portal & Dokumentasi'))
 
   // 2. Setup commands and repository documentation are labeled accurately
-  assert.ok(openSourcePage.includes('Setup command (not verified)'))
+  assert.ok(openSourcePage.includes('Setup command (verified 14 Dec 2026)'))
   assert.ok(!openSourcePage.includes('Tested local setup'))
-  assert.ok(idOpenSource.includes('Perintah setup (belum diverifikasi)'))
+  assert.ok(idOpenSource.includes('Perintah setup (terverifikasi 14 Des 2026)'))
   assert.ok(!idOpenSource.includes('Panduan Penyiapan Lokal Teruji'))
   assert.ok(openSourcePage.includes('Repository docs ↗'))
   assert.ok(idOpenSource.includes('Dokumentasi repositori ↗'))
@@ -200,6 +200,20 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(idOpenSource.includes('id="track-index"'))
   assert.ok(idOpenSource.includes('trackProjectIndexId'))
   assert.ok(siteContent.includes('trackProjectIndex'))
+
+  // 4. Setup record: verified labels, record link, and verified commands (14 Dec 2026 execution evidence)
+  assert.ok(openSourcePage.includes('Setup record ↗'))
+  assert.ok(idOpenSource.includes('Rekaman penyiapan ↗'))
+  assert.ok(openSourcePage.includes('docs/OPEN_SOURCE_SETUP.md'))
+  assert.ok(idOpenSource.includes('docs/OPEN_SOURCE_SETUP.md'))
+  assert.ok(openSourcePage.includes('cd zettly-editor && npm install && npm run build && npm test'))
+  assert.ok(idOpenSource.includes('cd zettly-editor && npm install && npm run build && npm test'))
+  assert.ok(openSourcePage.includes('cd hris && composer install && npm ci --legacy-peer-deps'))
+  assert.ok(idOpenSource.includes('cd hris && composer install && npm ci --legacy-peer-deps'))
+  assert.ok(openSourcePage.includes('cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1'))
+  assert.ok(idOpenSource.includes('cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1'))
+  assert.ok(openSourcePage.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
+  assert.ok(idOpenSource.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
 })
 
 test('creator studio and blog operationalize editorial cadence and consent-first collaboration', async () => {

@@ -16,7 +16,16 @@ import { trackProjectIndex } from '../../data/site-content'
  * @purpose Present the open-source project catalog without overstating setup, issue, or reviewer readiness.
  * @bug-fix The page described every static setup command as tested without per-repository execution evidence.
  * @root-cause Card labels were static and did not depend on setup records or issue links.
- * @fix Label setup commands as unverified and describe project tasks as suggestions, not open issues.
+ * @fix Label setup commands as unverified (superseded by PL-OSS-SETUP-RECORD-EN-001) and describe project tasks as suggestions, not open issues.
+ * @tests tests/links.test.js
+ */
+
+/**
+ * @zettly-code PL-OSS-SETUP-RECORD-EN-001
+ * @purpose Reflect the 14 Dec 2026 verified setup record in the open-source card labels, commands, and record link.
+ * @bug-fix Card commands and the "not verified" label no longer matched the executed setup evidence.
+ * @root-cause Labels and setup strings were static and were never updated after the setups actually ran.
+ * @fix Labels state the verification date, four card commands match the verified paths, the hero reports the verification, and each card links docs/OPEN_SOURCE_SETUP.md.
  * @tests tests/links.test.js
  */
 
@@ -60,7 +69,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/belajar',
     website: 'https://github.com/programinglive/belajar',
     contributing: 'https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar',
+    setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed',
     tasks: 'Code readability improvements, starter exercise expansion, and beginner-friendly inline comments.',
   },
   {
@@ -86,7 +95,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
     contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm test',
+    setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm run build && npm test',
     tasks: 'Plugin extensions, mobile touch interaction improvements, and headless editor accessibility checks.',
   },
   {
@@ -99,7 +108,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     website: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     contributing: 'https://github.com/programinglive/windows-gaming-dev-toolkit/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit',
+    setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1',
     tasks: 'PowerShell safety wrappers, diagnostic reports, and reversible registry tweak tests.',
   },
   {
@@ -125,7 +134,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm install',
+    setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Attendance module validation, payroll test coverage expansion, and multi-tenant permission fixtures.',
   },
   {
@@ -162,7 +171,7 @@ export default function OpenSourcePage() {
       <PageHero
         eyebrow="Open source as a learning pathway"
         title="Move from structured learning into real development environments"
-        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. We have not verified every setup or confirmed reviewer availability; suggested tasks are not links to currently open issues."
+        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. Every setup command was verified on 14 December 2026 against the setup record; reviewer availability is not confirmed yet, and suggested tasks are not links to currently open issues."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -249,10 +258,18 @@ export default function OpenSourcePage() {
               </div>
 
               <div className="mt-6 rounded-2xl bg-slate-950 p-4 text-slate-100">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Setup command (not verified)</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Setup command (verified 14 Dec 2026)</p>
                 <code className="mt-2 block overflow-x-auto font-mono text-xs text-slate-200">
                   {project.setup}
                 </code>
+                <a
+                  href="https://github.com/programinglive/programinglive/blob/main/docs/OPEN_SOURCE_SETUP.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-cyan-300 hover:text-cyan-100"
+                >
+                  Setup record ↗
+                </a>
               </div>
 
               <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 md:grid-cols-3">
