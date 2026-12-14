@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.16](https://github.com/programinglive/programinglive/compare/v0.2.15...v0.2.16) (2026-12-14)
+
+
+### 📝 Documentation
+
+* **pilot:** record the confirmed 2027 pilot scope and close P2 ([f225c84](https://github.com/programinglive/programinglive/commit/f225c84b27ae882b4974eb55209c3d3f7c14a63f))
+
 ### [0.2.15](https://github.com/programinglive/programinglive/compare/v0.2.14...v0.2.15) (2026-12-14)
 
 
