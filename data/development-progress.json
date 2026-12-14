@@ -1,10 +1,10 @@
 {
   "updatedAt": "December 14, 2026",
   "updatedAtId": "14 Desember 2026",
-  "currentFocus": "Run the first 2027 community pilot cohort: confirm the partner shortlist and launch the facilitated 8–12 week track run before the March 2027 gate.",
-  "currentFocusId": "Jalankan kohort pilot komunitas 2027 pertama: konfirmasi shortlist partner dan jalankan track facilitated 8–12 minggu sebelum gate Maret 2027.",
-  "nextUp": "Confirm the community partner shortlist and run the todo-1608 launch checklist for the 2027 pilot cohort.",
-  "nextUpId": "Konfirmasi shortlist partner komunitas dan jalankan launch checklist todo 1608 untuk kohort pilot 2027.",
+  "currentFocus": "Hold: every roadmap milestone is complete or dropped; the next program direction awaits the owner.",
+  "currentFocusId": "Hold: semua milestone roadmap selesai atau di-drop; arah program berikutnya menunggu owner.",
+  "nextUp": "Await owner direction for the next program milestone; the community pilot was dropped on 14 December 2026.",
+  "nextUpId": "Menunggu arah owner untuk milestone program berikutnya; pilot komunitas di-drop pada 14 Desember 2026.",
   "roadmapUrl": "https://github.com/programinglive/programinglive/blob/main/docs/IMPLEMENTATION_ROADMAP.md",
   "goals": [
     {
@@ -35,10 +35,10 @@
       "titleId": "Pilot Indonesia Emas 2045",
       "status": "Complete",
       "statusId": "Selesai",
-      "completed": 3,
-      "total": 3,
-      "summary": "The program brief and participation path are published; the first concrete community pilot is scoped, owner-confirmed, and launch-ready for the March 2027 gate, with the cohort running in 2027.",
-      "summaryId": "Brief program dan jalur partisipasi telah dipublikasikan; pilot komunitas konkret pertama telah diruangi, dikonfirmasi owner, dan siap diluncurkan untuk gate Maret 2027, dengan kohort berjalan di 2027."
+      "completed": 2,
+      "total": 2,
+      "summary": "The program brief and participation path are published and the work is published openly with consent; the community pilot was dropped by the owner on 14 December 2026 and no cohort is scheduled.",
+      "summaryId": "Brief program dan jalur partisipasi telah dipublikasikan serta hasil dipublikasikan terbuka dengan persetujuan; pilot komunitas di-drop oleh owner pada 14 Desember 2026 dan tidak ada kohort yang dijadwalkan."
     },
     {
       "priority": "P3",
