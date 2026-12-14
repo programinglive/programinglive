@@ -29,13 +29,13 @@ function programBlock(slug, occurrence = 0) {
   return siteContent.slice(start, end)
 }
 
-test('P2 reports the scoped and owner-confirmed Indonesia Emas pilot as complete', () => {
+test('P2 reports the community pilot dropped and the program brief shipped', () => {
   assert.equal(goalsByPriority.P2.status, 'Complete')
-  assert.equal(goalsByPriority.P2.completed, 3)
-  assert.equal(goalsByPriority.P2.total, 3)
-  assert.match(goalsByPriority.P2.summary, /scoped, owner-confirmed, and launch-ready/i)
+  assert.equal(goalsByPriority.P2.completed, 2)
+  assert.equal(goalsByPriority.P2.total, 2)
+  assert.match(goalsByPriority.P2.summary, /dropped by the owner/i)
   assert.match(roadmapSection('P2'), /^Status: complete\./mi)
-  assert.match(roadmapSection('P2'), /^- \[x\] Start with one small pilot project/m)
+  assert.doesNotMatch(roadmapSection('P2'), /Start with one small pilot project/m)
   assert.equal(programBlock('indonesia-emas-2045').match(/status: '([^']+)'/)?.[1], 'In development')
   assert.equal(programBlock('indonesia-emas-2045', 1).match(/status: '([^']+)'/)?.[1], 'Sedang dikembangkan')
 })
@@ -54,14 +54,14 @@ test('P3 reports the completed open-source readiness work', () => {
   assert.match(roadmapSection('P3'), /Open Source Pathway.*in development/i)
 })
 
-test('P7 stays complete and next-up points to the 2027 pilot scope decision', () => {
+test('P7 stays complete and next-up awaits owner direction', () => {
   assert.equal(goalsByPriority.P7.status, 'Complete')
   assert.equal(goalsByPriority.P7.completed, 4)
   assert.equal(goalsByPriority.P7.total, 4)
   assert.match(progress.updatedAt, /December 14, 2026/)
   assert.match(progress.updatedAtId, /14 Desember 2026/)
-  assert.match(progress.nextUp, /2027.*pilot/i)
-  assert.match(progress.nextUpId, /pilot.*2027/i)
+  assert.match(progress.nextUp, /owner direction/i)
+  assert.match(progress.nextUpId, /arah owner/i)
   assert.doesNotMatch(progress.nextUp, /release|DNS|retire.*Blogger|Blogger.*retire/i)
   assert.match(englishRoadmapPage, /development-progress\.json/)
   assert.match(indonesianRoadmapPage, /development-progress\.json/)
@@ -96,8 +96,8 @@ test('roadmap and bulletin milestone counts remain consistent', () => {
   const completed = progress.goals.reduce((sum, goal) => sum + goal.completed, 0)
   const total = progress.goals.reduce((sum, goal) => sum + goal.total, 0)
 
-  assert.equal(completed, 39)
-  assert.equal(total, 39)
+  assert.equal(completed, 38)
+  assert.equal(total, 38)
 
   for (const goal of progress.goals) {
     const section = roadmapSection(goal.priority)
