@@ -16,7 +16,16 @@ import { trackProjectIndexId } from '../../../data/site-content'
  * @purpose Present the open-source project catalog without overstating setup, issue, or reviewer readiness.
  * @bug-fix The page described every static setup command as tested without per-repository execution evidence.
  * @root-cause Card labels were static and did not depend on setup records or issue links.
- * @fix Label setup commands as unverified and describe project tasks as suggestions, not open issues.
+ * @fix Label setup commands as unverified (superseded by PL-OSS-SETUP-RECORD-ID-001) and describe project tasks as suggestions, not open issues.
+ * @tests tests/links.test.js
+ */
+
+/**
+ * @zettly-code PL-OSS-SETUP-RECORD-ID-001
+ * @purpose Reflect the 14 Dec 2026 verified setup record in the Indonesian open-source card labels, commands, and record link.
+ * @bug-fix Card commands and the "belum diverifikasi" label no longer matched the executed setup evidence.
+ * @root-cause Labels and setup strings were static and were never updated after the setups actually ran.
+ * @fix Labels state the verification date, four card commands match the verified paths, the hero reports the verification, and each card links docs/OPEN_SOURCE_SETUP.md.
  * @tests tests/links.test.js
  */
 
@@ -63,7 +72,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/belajar',
     website: 'https://github.com/programinglive/belajar',
     contributing: 'https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar',
+    setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed',
     tasks: 'Peningkatan keterbacaan kode, penambahan latihan pemula, dan dokumentasi komentar kode yang ramah pemula.',
   },
   {
@@ -91,7 +100,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
     contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm test',
+    setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm run build && npm test',
     tasks: 'Ekstensi plugin, peningkatan interaksi sentuh di ponsel, dan pengujian aksesibilitas editor headless.',
   },
   {
@@ -105,7 +114,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     website: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     contributing: 'https://github.com/programinglive/windows-gaming-dev-toolkit/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit',
+    setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1',
     tasks: 'Wrapper keamanan PowerShell, pembuatan laporan diagnosa, dan pengujian registry tweak yang dapat di-rollback.',
   },
   {
@@ -133,7 +142,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
-    setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm install',
+    setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Validasi modul presensi karyawan, penambahan cakupan tes payroll, dan pengujian perizinan multi-cabang.',
   },
   {
@@ -180,7 +189,7 @@ export default function IndonesianOpenSourcePage() {
       <PageHero
         eyebrow="Open source sebagai jalur pembelajaran"
         title="Beralih dari pembelajaran terstruktur ke lingkungan pengembangan nyata"
-        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Belum semua setup diverifikasi dan ketersediaan reviewer belum dikonfirmasi; tugas yang disarankan bukan tautan issue yang sedang terbuka."
+        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Semua perintah setup diverifikasi pada 14 Desember 2026 terhadap rekaman penyiapan; ketersediaan reviewer belum dikonfirmasi, dan tugas yang disarankan bukan tautan issue yang sedang terbuka."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -267,10 +276,18 @@ export default function IndonesianOpenSourcePage() {
               </div>
 
               <div className="mt-6 rounded-2xl bg-slate-950 p-4 text-slate-100">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Perintah setup (belum diverifikasi)</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Perintah setup (terverifikasi 14 Des 2026)</p>
                 <code className="mt-2 block overflow-x-auto font-mono text-xs text-slate-200">
                   {project.setup}
                 </code>
+                <a
+                  href="https://github.com/programinglive/programinglive/blob/main/docs/OPEN_SOURCE_SETUP.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-cyan-300 hover:text-cyan-100"
+                >
+                  Rekaman penyiapan ↗
+                </a>
               </div>
 
               <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 md:grid-cols-3">
