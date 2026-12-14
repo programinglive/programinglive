@@ -29,6 +29,15 @@ import { trackProjectIndex } from '../../data/site-content'
  * @tests tests/links.test.js
  */
 
+/**
+ * @zettly-code PL-OSS-BEGINNER-ISSUES-EN-001
+ * @purpose Link one scoped good-first issue per featured repository from the open-source cards.
+ * @bug-fix The catalog presented suggested contribution tasks without any open issue behind them.
+ * @root-cause No issue existed in the featured repositories for the suggested contribution tasks.
+ * @fix Each project carries an issue URL, the card action row adds a Good first issue button, and the hero states the issue set date and the confirmed review.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface OpenSourceProject {
@@ -42,6 +51,7 @@ interface OpenSourceProject {
   website: string
   contributing: string
   setup: string
+  issue: string
   tasks: string
 }
 
@@ -56,6 +66,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/programinglive',
     website: 'https://programinglive.com/',
     contributing: 'https://github.com/programinglive/programinglive/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/programinglive/issues/16',
     setup: 'git clone https://github.com/programinglive/programinglive.git && cd programinglive && npm ci && npm test',
     tasks: 'Documentation review, broken link verification, copywriting clarity, and accessible semantic HTML checks.',
   },
@@ -69,6 +80,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/belajar',
     website: 'https://github.com/programinglive/belajar',
     contributing: 'https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/belajar/issues/6',
     setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed',
     tasks: 'Code readability improvements, starter exercise expansion, and beginner-friendly inline comments.',
   },
@@ -82,6 +94,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/commiter',
     website: 'https://commiter.programinglive.com/',
     contributing: 'https://github.com/programinglive/commiter/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/commiter/issues/8',
     setup: 'git clone https://github.com/programinglive/commiter.git && cd commiter && npm install && npm test',
     tasks: 'Documentation improvements, framework integration examples, and cross-platform terminal testing.',
   },
@@ -95,6 +108,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
     contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/zettly-editor/issues/17',
     setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm run build && npm test',
     tasks: 'Plugin extensions, mobile touch interaction improvements, and headless editor accessibility checks.',
   },
@@ -108,6 +122,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     website: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     contributing: 'https://github.com/programinglive/windows-gaming-dev-toolkit/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/windows-gaming-dev-toolkit/issues/2',
     setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1',
     tasks: 'PowerShell safety wrappers, diagnostic reports, and reversible registry tweak tests.',
   },
@@ -121,6 +136,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
     contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/zettly/issues/74',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Matrix drag-and-drop workflows, bidirectional note linking optimizations, and offline synchronization.',
   },
@@ -134,6 +150,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/hris/issues/58',
     setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Attendance module validation, payroll test coverage expansion, and multi-tenant permission fixtures.',
   },
@@ -147,6 +164,7 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
     contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/dbpinball/issues/67',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Query runner performance, driver connections (Postgres/MySQL/SQLite), and Laravel adapter hooks.',
   },
@@ -171,7 +189,7 @@ export default function OpenSourcePage() {
       <PageHero
         eyebrow="Open source as a learning pathway"
         title="Move from structured learning into real development environments"
-        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. Every setup command was verified on 14 December 2026 against the setup record; reviewer availability is not confirmed yet, and suggested tasks are not links to currently open issues."
+        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. Every setup command was verified on 14 December 2026 against the setup record; each card links a scoped good-first issue with maintainer review confirmed."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -253,6 +271,14 @@ export default function OpenSourcePage() {
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Repository docs ↗
+                  </a>
+                  <a
+                    href={project.issue}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full border border-cyan-300 bg-cyan-50 px-5 text-sm font-semibold text-cyan-800 hover:bg-cyan-100"
+                  >
+                    Good first issue ↗
                   </a>
                 </div>
               </div>

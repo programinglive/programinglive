@@ -185,8 +185,8 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(idOpenSource.includes('https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md'))
   assert.ok(openSourcePage.includes('Suggested contribution ideas'))
   assert.ok(idOpenSource.includes('Ide kontribusi yang disarankan'))
-  assert.ok(openSourcePage.includes('suggested tasks are not links to currently open issues'))
-  assert.ok(idOpenSource.includes('tugas yang disarankan bukan tautan issue yang sedang terbuka'))
+  assert.ok(openSourcePage.includes('each card links a scoped good-first issue'))
+  assert.ok(idOpenSource.includes('setiap kartu menautkan satu issue good-first-issue ter-scope'))
   assert.ok(openSourcePage.includes('min-h-11 rounded-full px-4 text-sm font-semibold'))
   assert.ok(idOpenSource.includes('min-h-11 rounded-full px-4 text-sm font-semibold'))
   assert.ok(openSourcePage.includes('inline-flex min-h-11 items-center rounded-full px-3 text-xs'))
@@ -214,6 +214,15 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(idOpenSource.includes('cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1'))
   assert.ok(openSourcePage.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
   assert.ok(idOpenSource.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
+
+  // 5. Beginner issues: every card links its scoped good-first issue (created 14 Dec 2026)
+  assert.ok(openSourcePage.includes('Good first issue ↗'))
+  assert.ok(idOpenSource.includes('Issue pemula ↗'))
+  for (const [repo, number] of [['programinglive', '16'], ['belajar', '6'], ['commiter', '8'], ['zettly-editor', '17'], ['windows-gaming-dev-toolkit', '2'], ['zettly', '74'], ['hris', '58'], ['dbpinball', '67']]) {
+    const issue = `https://github.com/programinglive/${repo}/issues/${number}`
+    assert.ok(openSourcePage.includes(issue), `Missing issue link: ${repo}`)
+    assert.ok(idOpenSource.includes(issue), `Missing Indonesian issue link: ${repo}`)
+  }
 })
 
 test('creator studio and blog operationalize editorial cadence and consent-first collaboration', async () => {
