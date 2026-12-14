@@ -29,13 +29,13 @@ function programBlock(slug, occurrence = 0) {
   return siteContent.slice(start, end)
 }
 
-test('P2 reports the unstarted Indonesia Emas pilot as in progress', () => {
-  assert.equal(goalsByPriority.P2.status, 'In progress')
-  assert.equal(goalsByPriority.P2.completed, 2)
+test('P2 reports the scoped and owner-confirmed Indonesia Emas pilot as complete', () => {
+  assert.equal(goalsByPriority.P2.status, 'Complete')
+  assert.equal(goalsByPriority.P2.completed, 3)
   assert.equal(goalsByPriority.P2.total, 3)
-  assert.match(goalsByPriority.P2.summary, /first concrete (community )?pilot is still being scoped/i)
-  assert.match(roadmapSection('P2'), /^Status: in progress\./mi)
-  assert.match(roadmapSection('P2'), /^- \[ \] Start with one small pilot project/m)
+  assert.match(goalsByPriority.P2.summary, /scoped, owner-confirmed, and launch-ready/i)
+  assert.match(roadmapSection('P2'), /^Status: complete\./mi)
+  assert.match(roadmapSection('P2'), /^- \[x\] Start with one small pilot project/m)
   assert.equal(programBlock('indonesia-emas-2045').match(/status: '([^']+)'/)?.[1], 'In development')
   assert.equal(programBlock('indonesia-emas-2045', 1).match(/status: '([^']+)'/)?.[1], 'Sedang dikembangkan')
 })
@@ -60,8 +60,8 @@ test('P7 stays complete and next-up points to the 2027 pilot scope decision', ()
   assert.equal(goalsByPriority.P7.total, 4)
   assert.match(progress.updatedAt, /December 14, 2026/)
   assert.match(progress.updatedAtId, /14 Desember 2026/)
-  assert.match(progress.nextUp, /2027.*pilot scope/i)
-  assert.match(progress.nextUpId, /cakupan pilot.*2027/i)
+  assert.match(progress.nextUp, /2027.*pilot/i)
+  assert.match(progress.nextUpId, /pilot.*2027/i)
   assert.doesNotMatch(progress.nextUp, /release|DNS|retire.*Blogger|Blogger.*retire/i)
   assert.match(englishRoadmapPage, /development-progress\.json/)
   assert.match(indonesianRoadmapPage, /development-progress\.json/)
@@ -69,7 +69,7 @@ test('P7 stays complete and next-up points to the 2027 pilot scope decision', ()
 
 test('Indonesian homepage and roadmap render localized progress data', () => {
   assert.ok(progress.goals.every((goal) => goal.titleId && goal.summaryId && goal.statusId))
-  assert.equal(goalsByPriority.P2.statusId, 'Sedang berjalan')
+  assert.equal(goalsByPriority.P2.statusId, 'Selesai')
   assert.equal(goalsByPriority.P3.statusId, 'Selesai')
   assert.match(indonesianHomePage, /developmentProgress\.updatedAtId/)
   assert.match(indonesianHomePage, /developmentProgress\.currentFocusId/)
@@ -96,7 +96,7 @@ test('roadmap and bulletin milestone counts remain consistent', () => {
   const completed = progress.goals.reduce((sum, goal) => sum + goal.completed, 0)
   const total = progress.goals.reduce((sum, goal) => sum + goal.total, 0)
 
-  assert.equal(completed, 38)
+  assert.equal(completed, 39)
   assert.equal(total, 39)
 
   for (const goal of progress.goals) {

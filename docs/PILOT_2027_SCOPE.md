@@ -1,6 +1,6 @@
 # Pilot 2027 scope proposal (P2)
 
-Status: **proposal — awaiting owner confirmation.** This document is the scoping evidence for roadmap P2's open item ("Start with one small pilot project tied to a real Indonesian community or business need") and for Zettly todo 1608 ("Launch the first 2027 school/community pilot (target)").
+Status: **confirmed by the owner on 14 December 2026** (all five decision points accepted with the recommendations below). This document is the scoping evidence for roadmap P2's item "Start with one small pilot project tied to a real Indonesian community or business need" and for Zettly todo 1608 ("Launch the first 2027 school/community pilot (target)").
 
 ## Evidence base
 
@@ -55,3 +55,21 @@ Status: **proposal — awaiting owner confirmation.** This document is the scopi
 
 - Update `docs/IMPLEMENTATION_ROADMAP.md` (P2 checklist) and `data/development-progress.json` in the same change, per the repository standard.
 - Convert todo 1608 into a launch checklist with the confirmed partner, timing, and capacity.
+
+## Confirmed decisions (owner, 14 December 2026)
+
+1. **Option A** (community partner cohort), with Option B (school cohort) as fallback if community recruitment stalls at the gate.
+2. **Anchor partner candidate:** the community network around the Beautyworld clinic sites (timeless Bintaro first candidate), shortlisted against the Mitra Komunitas partner category and confirmed at the launch gate; the owner may swap the anchor before launch.
+3. **Start window:** launch no later than March 2027 (todo 1608 due date).
+4. **Mentor pairing:** the owner as lead mentor plus one or two professional mentors; final pairing named at the launch gate.
+5. **Consent model:** opt-in progress tracking as already built (guests zero-tracking; authenticated opt-in revocable).
+
+## Launch checklist (todo 1608)
+
+- [ ] Confirm the community partner shortlist (anchor candidate above) and name the partner.
+- [ ] Name the final mentor pairing (owner + one or two mentors).
+- [ ] Confirm cohort size 15–25 learners and the facilitated 8–12 week schedule.
+- [ ] Confirm facilitator, shared devices, and connectivity (low-bandwidth acceptable).
+- [ ] Prepare the consent form for progress signals and the publication agreement.
+- [ ] Set the weekly 60-minute mentor sync and the measurement plan (consented signals only).
+- [ ] Publish the participation path so a visitor can join the documented pilot.
