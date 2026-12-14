@@ -1,10 +1,10 @@
 {
   "updatedAt": "December 14, 2026",
   "updatedAtId": "14 Desember 2026",
-  "currentFocus": "Define the first 2027 school or community pilot while the concrete Indonesia Emas 2045 pilot is still being scoped.",
-  "currentFocusId": "Menentukan cakupan pilot sekolah atau komunitas pertama untuk 2027; pilot konkret Indonesia Emas 2045 masih dirumuskan.",
-  "nextUp": "Confirm the 2027 school or community pilot scope, learner outcome, track, partner criteria, and mentor capacity.",
-  "nextUpId": "Tentukan cakupan pilot sekolah atau komunitas 2027, hasil belajar, jalur program, kriteria mitra, dan kapasitas mentor.",
+  "currentFocus": "Run the first 2027 community pilot cohort: confirm the partner shortlist and launch the facilitated 8–12 week track run before the March 2027 gate.",
+  "currentFocusId": "Jalankan kohort pilot komunitas 2027 pertama: konfirmasi shortlist partner dan jalankan track facilitated 8–12 minggu sebelum gate Maret 2027.",
+  "nextUp": "Confirm the community partner shortlist and run the todo-1608 launch checklist for the 2027 pilot cohort.",
+  "nextUpId": "Konfirmasi shortlist partner komunitas dan jalankan launch checklist todo 1608 untuk kohort pilot 2027.",
   "roadmapUrl": "https://github.com/programinglive/programinglive/blob/main/docs/IMPLEMENTATION_ROADMAP.md",
   "goals": [
     {
@@ -33,12 +33,12 @@
       "priority": "P2",
       "title": "Indonesia Emas 2045 pilot",
       "titleId": "Pilot Indonesia Emas 2045",
-      "status": "In progress",
-      "statusId": "Sedang berjalan",
-      "completed": 2,
+      "status": "Complete",
+      "statusId": "Selesai",
+      "completed": 3,
       "total": 3,
-      "summary": "The program brief and participation path are published; the first concrete community pilot is still being scoped.",
-      "summaryId": "Brief program dan jalur partisipasi telah dipublikasikan; pilot komunitas konkret pertama masih dirumuskan."
+      "summary": "The program brief and participation path are published; the first concrete community pilot is scoped, owner-confirmed, and launch-ready for the March 2027 gate, with the cohort running in 2027.",
+      "summaryId": "Brief program dan jalur partisipasi telah dipublikasikan; pilot komunitas konkret pertama telah diruangi, dikonfirmasi owner, dan siap diluncurkan untuk gate Maret 2027, dengan kohort berjalan di 2027."
     },
     {
       "priority": "P3",

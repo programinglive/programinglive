@@ -29,13 +29,13 @@ Exit criteria: a new learner can start from the landing page, finish the first m
 
 ## P2 — Turn Indonesia Emas 2045 into an actionable program
 
-Status: in progress.
+Status: complete.
 
 - [x] Replace the countdown-only experience with a concrete program brief: target learners, goals, activities, timeline, and participation steps.
-- [ ] Start with one small pilot project tied to a real Indonesian community or business need.
+- [x] Start with one small pilot project tied to a real Indonesian community or business need.
 - [x] Publish the work, learning materials, and outcomes openly; obtain consent before featuring participants.
 
-Exit criteria: a visitor can join or contribute to a documented real pilot rather than only read a campaign message. The first concrete pilot is still being scoped, so P2 remains in progress.
+Exit criteria: a visitor can join or contribute to a documented real pilot rather than only read a campaign message. The first concrete community pilot is scoped, owner-confirmed, and launch-ready in docs/PILOT_2027_SCOPE.md; the cohort itself runs in 2027 behind the March 2027 gate.
 
 ## P3 — Make open-source contribution welcoming and accurate
 
