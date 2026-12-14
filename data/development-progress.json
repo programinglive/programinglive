@@ -1,6 +1,6 @@
 {
-  "updatedAt": "December 13, 2026",
-  "updatedAtId": "13 Desember 2026",
+  "updatedAt": "December 14, 2026",
+  "updatedAtId": "14 Desember 2026",
   "currentFocus": "Define the first 2027 school or community pilot while the concrete Indonesia Emas 2045 pilot is still being scoped.",
   "currentFocusId": "Menentukan cakupan pilot sekolah atau komunitas pertama untuk 2027; pilot konkret Indonesia Emas 2045 masih dirumuskan.",
   "nextUp": "Confirm the 2027 school or community pilot scope, learner outcome, track, partner criteria, and mentor capacity.",
@@ -44,12 +44,12 @@
       "priority": "P3",
       "title": "Welcoming open source",
       "titleId": "Kontribusi open source yang ramah",
-      "status": "In progress",
-      "statusId": "Sedang berjalan",
-      "completed": 3,
+      "status": "Complete",
+      "statusId": "Selesai",
+      "completed": 6,
       "total": 6,
-      "summary": "Project descriptions, repository documentation links, and the learning-level index are published. Contribution guidance for every repository, tested local setups, and issue-linked beginner opportunities with confirmed reviewer support remain in progress; the dedicated Open Source Pathway program remains in development.",
-      "summaryId": "Deskripsi proyek, tautan dokumentasi repositori, dan indeks tingkat belajar telah dipublikasikan. Panduan kontribusi untuk semua repositori, setup lokal yang teruji, serta peluang pemula yang tertaut ke issue dengan dukungan reviewer terkonfirmasi masih berlangsung; program Jalur Open Source khusus juga masih dalam pengembangan."
+      "summary": "Project descriptions, repository documentation links, and the learning-level index are published. Contribution guidance exists in every featured repository, every local setup is executed and recorded, and every card links a scoped good-first issue with confirmed maintainer review; the dedicated Open Source Pathway program remains in development.",
+      "summaryId": "Deskripsi proyek, tautan dokumentasi repositori, dan indeks tingkat belajar telah dipublikasikan. Panduan kontribusi tersedia di semua repositori featured, setiap setup lokal telah dijalankan dan direkam, dan setiap kartu menautkan good-first-issue ter-scope dengan review maintainer terkonfirmasi; program Jalur Open Source khusus masih dalam pengembangan."
     },
     {
       "priority": "P4",
