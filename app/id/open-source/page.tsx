@@ -29,6 +29,15 @@ import { trackProjectIndexId } from '../../../data/site-content'
  * @tests tests/links.test.js
  */
 
+/**
+ * @zettly-code PL-OSS-BEGINNER-ISSUES-ID-001
+ * @purpose Link one scoped good-first issue per featured repository from the Indonesian open-source cards.
+ * @bug-fix The catalog presented suggested contribution tasks without any open issue behind them.
+ * @root-cause No issue existed in the featured repositories for the suggested contribution tasks.
+ * @fix Each project carries an issue URL, the card action row adds an Issue pemula button, and the hero states the issue set date and the confirmed review.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface ProjectItem {
@@ -43,6 +52,7 @@ interface ProjectItem {
   website: string
   contributing: string
   setup: string
+  issue: string
   tasks: string
 }
 
@@ -58,6 +68,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/programinglive',
     website: 'https://programinglive.com/',
     contributing: 'https://github.com/programinglive/programinglive/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/programinglive/issues/16',
     setup: 'git clone https://github.com/programinglive/programinglive.git && cd programinglive && npm install && npm test',
     tasks: 'Peninjauan dokumentasi, pengecekan tautan rusak, perbaikan kalimat (copywriting), dan pengujian aksesibilitas HTML semantik.',
   },
@@ -72,6 +83,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/belajar',
     website: 'https://github.com/programinglive/belajar',
     contributing: 'https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/belajar/issues/6',
     setup: 'git clone https://github.com/programinglive/belajar.git && cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed',
     tasks: 'Peningkatan keterbacaan kode, penambahan latihan pemula, dan dokumentasi komentar kode yang ramah pemula.',
   },
@@ -86,6 +98,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/commiter',
     website: 'https://commiter.programinglive.com/',
     contributing: 'https://github.com/programinglive/commiter/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/commiter/issues/8',
     setup: 'git clone https://github.com/programinglive/commiter.git && cd commiter && npm install && npm test',
     tasks: 'Dokumentasi, contoh penggunaan di berbagai framework, dan validasi lintas platform Windows/Linux.',
   },
@@ -100,6 +113,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/zettly-editor',
     website: 'https://github.com/programinglive/zettly-editor',
     contributing: 'https://github.com/programinglive/zettly-editor/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/zettly-editor/issues/17',
     setup: 'git clone https://github.com/programinglive/zettly-editor.git && cd zettly-editor && npm install && npm run build && npm test',
     tasks: 'Ekstensi plugin, peningkatan interaksi sentuh di ponsel, dan pengujian aksesibilitas editor headless.',
   },
@@ -114,6 +128,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     website: 'https://github.com/programinglive/windows-gaming-dev-toolkit',
     contributing: 'https://github.com/programinglive/windows-gaming-dev-toolkit/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/windows-gaming-dev-toolkit/issues/2',
     setup: 'git clone https://github.com/programinglive/windows-gaming-dev-toolkit.git && cd windows-gaming-dev-toolkit && ./tests/Test-Syntax.ps1',
     tasks: 'Wrapper keamanan PowerShell, pembuatan laporan diagnosa, dan pengujian registry tweak yang dapat di-rollback.',
   },
@@ -128,6 +143,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
     contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/zettly/issues/74',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Alur kerja drag-and-drop matriks, optimasi tautan dua arah, dan sinkronisasi luring (offline).',
   },
@@ -142,6 +158,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/hris/issues/58',
     setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Validasi modul presensi karyawan, penambahan cakupan tes payroll, dan pengujian perizinan multi-cabang.',
   },
@@ -156,6 +173,7 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
     contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
+    issue: 'https://github.com/programinglive/dbpinball/issues/67',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Peningkatan performa query runner, koneksi driver (Postgres/MySQL/SQLite), dan adapter hook Laravel.',
   },
@@ -189,7 +207,7 @@ export default function IndonesianOpenSourcePage() {
       <PageHero
         eyebrow="Open source sebagai jalur pembelajaran"
         title="Beralih dari pembelajaran terstruktur ke lingkungan pengembangan nyata"
-        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Semua perintah setup diverifikasi pada 14 Desember 2026 terhadap rekaman penyiapan; ketersediaan reviewer belum dikonfirmasi, dan tugas yang disarankan bukan tautan issue yang sedang terbuka."
+        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Semua perintah setup diverifikasi pada 14 Desember 2026 terhadap rekaman penyiapan; setiap kartu menautkan satu issue good-first-issue ter-scope dengan review maintainer terkonfirmasi."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -271,6 +289,14 @@ export default function IndonesianOpenSourcePage() {
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Dokumentasi repositori ↗
+                  </a>
+                  <a
+                    href={project.issue}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full border border-cyan-300 bg-cyan-50 px-5 text-sm font-semibold text-cyan-800 hover:bg-cyan-100"
+                  >
+                    Issue pemula ↗
                   </a>
                 </div>
               </div>

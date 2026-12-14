@@ -29,3 +29,20 @@ All eight featured repositories have an executed, recorded setup as of 14 Decemb
 ## Reproducing
 
 Run each card command from a fresh clone on a machine with the prerequisites above and compare the test counts with the table. Update this file whenever a command or its evidence changes, and keep the card commands in `app/open-source/page.tsx` and `app/id/open-source/page.tsx` identical to the verified column.
+
+## Beginner issues (14 December 2026)
+
+One scoped `good first issue` now exists in every featured repository, derived from the card task suggestions; each issue states its acceptance criteria and the confirmed maintainer review:
+
+| Project | Issue |
+|---|---|
+| ProgramingLive Portal & Docs | [#16 — Audit public docs and page copy](https://github.com/programinglive/programinglive/issues/16) |
+| Belajar | [#6 — Expand one starter exercise](https://github.com/programinglive/belajar/issues/6) |
+| Commiter | [#8 — Framework integration examples](https://github.com/programinglive/commiter/issues/8) |
+| Zettly Editor | [#17 — Accessibility and mobile touch](https://github.com/programinglive/zettly-editor/issues/17) |
+| Windows Gaming + Development Toolkit | [#2 — Reversible registry tweak test](https://github.com/programinglive/windows-gaming-dev-toolkit/issues/2) |
+| Zettly | [#74 — Matrix drag-and-drop or note linking](https://github.com/programinglive/zettly/issues/74) |
+| HRIS Community | [#58 — Windows path-separator test fix](https://github.com/programinglive/hris/issues/58) |
+| DB Pinball | [#67 — Query runner performance](https://github.com/programinglive/dbpinball/issues/67) |
+
+Reviewer availability: ProgramingLive maintainers (owner confirmed 14 December 2026).
