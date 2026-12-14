@@ -175,13 +175,14 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(!idOpenSource.includes('Panduan Penyiapan Lokal Teruji'))
   assert.ok(openSourcePage.includes('Repository docs ↗'))
   assert.ok(idOpenSource.includes('Dokumentasi repositori ↗'))
-  for (const repository of ['programinglive', 'commiter', 'zettly-editor', 'zettly', 'dbpinball']) {
+  for (const repository of ['programinglive', 'commiter', 'zettly-editor', 'zettly', 'dbpinball', 'hris', 'windows-gaming-dev-toolkit']) {
     const guide = `https://github.com/programinglive/${repository}/blob/main/CONTRIBUTING.md`
     assert.ok(openSourcePage.includes(guide), `Missing contribution guide link: ${repository}`)
     assert.ok(idOpenSource.includes(guide), `Missing Indonesian contribution guide link: ${repository}`)
   }
-  assert.ok(openSourcePage.includes('https://github.com/programinglive/belajar#readme'))
-  assert.ok(idOpenSource.includes('https://github.com/programinglive/windows-gaming-dev-toolkit#readme'))
+  // Belajar's default branch is master, so its contribution guide lives on the master branch.
+  assert.ok(openSourcePage.includes('https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md'))
+  assert.ok(idOpenSource.includes('https://github.com/programinglive/belajar/blob/master/CONTRIBUTING.md'))
   assert.ok(openSourcePage.includes('Suggested contribution ideas'))
   assert.ok(idOpenSource.includes('Ide kontribusi yang disarankan'))
   assert.ok(openSourcePage.includes('suggested tasks are not links to currently open issues'))
