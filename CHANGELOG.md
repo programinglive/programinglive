@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.17](https://github.com/programinglive/programinglive/compare/v0.2.16...v0.2.17) (2026-12-14)
+
+
+### 📝 Documentation
+
+* **program:** drop the community pilot by owner decision ([62d9a3a](https://github.com/programinglive/programinglive/commit/62d9a3a3f0f7b4eb80365527c697ad6c73338b8a))
+
 ### [0.2.16](https://github.com/programinglive/programinglive/compare/v0.2.15...v0.2.16) (2026-12-14)
 
 
