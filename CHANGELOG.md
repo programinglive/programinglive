@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.10](https://github.com/programinglive/programinglive/compare/v0.2.9...v0.2.10) (2026-12-14)
+
+
+### 📝 Documentation
+
+* **open-source:** point featured repositories at contribution guides ([142ad19](https://github.com/programinglive/programinglive/commit/142ad191559124970aa5e65956fb091c57fb59f3))
+
 ### [0.2.9](https://github.com/programinglive/programinglive/compare/v0.2.8...v0.2.9) (2026-12-13)
 
 
