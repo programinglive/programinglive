@@ -38,6 +38,15 @@ import { trackProjectIndex } from '../../data/site-content'
  * @tests tests/links.test.js
  */
 
+/**
+ * @zettly-code PL-OSS-COMPLETED-ISSUES-EN-001
+ * @purpose Point cards whose starter issue already merged at the merged pull request instead of the closed issue.
+ * @bug-fix Four cards presented closed issues (commiter #8, zettly #74, hris #58, dbpinball #67) as open good-first issues.
+ * @root-cause Issue URLs were static strings captured on 14 Dec 2026 and never refreshed after the issues completed.
+ * @fix Completed cards link their merged pull requests with a Merged label; hero copy states a card may link either kind.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface OpenSourceProject {
@@ -52,6 +61,7 @@ interface OpenSourceProject {
   contributing: string
   setup: string
   issue: string
+  issueLabel?: string
   tasks: string
 }
 
@@ -94,7 +104,8 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/commiter',
     website: 'https://commiter.programinglive.com/',
     contributing: 'https://github.com/programinglive/commiter/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/commiter/issues/8',
+    issue: 'https://github.com/programinglive/commiter/pull/9',
+    issueLabel: 'Merged pull request ↗',
     setup: 'git clone https://github.com/programinglive/commiter.git && cd commiter && npm install && npm test',
     tasks: 'Documentation improvements, framework integration examples, and cross-platform terminal testing.',
   },
@@ -136,7 +147,8 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
     contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/zettly/issues/74',
+    issue: 'https://github.com/programinglive/zettly/pull/76',
+    issueLabel: 'Merged pull request ↗',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Matrix drag-and-drop workflows, bidirectional note linking optimizations, and offline synchronization.',
   },
@@ -150,7 +162,8 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/hris/issues/58',
+    issue: 'https://github.com/programinglive/hris/pull/59',
+    issueLabel: 'Merged pull request ↗',
     setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Attendance module validation, payroll test coverage expansion, and multi-tenant permission fixtures.',
   },
@@ -164,7 +177,8 @@ const projects: Array<OpenSourceProject> = [
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
     contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/dbpinball/issues/67',
+    issue: 'https://github.com/programinglive/dbpinball/pull/70',
+    issueLabel: 'Merged pull request ↗',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Query runner performance, driver connections (Postgres/MySQL/SQLite), and Laravel adapter hooks.',
   },
@@ -189,7 +203,7 @@ export default function OpenSourcePage() {
       <PageHero
         eyebrow="Open source as a learning pathway"
         title="Move from structured learning into real development environments"
-        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. Every setup command was verified on 14 December 2026 against the setup record; each card links a scoped good-first issue with maintainer review confirmed."
+        description="Explore project descriptions, repository documentation, setup commands, and contribution ideas. Every setup command was verified on 14 December 2026 against the setup record; each card links a scoped good-first issue — or the pull request that already completed it — with maintainer review confirmed."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -270,7 +284,7 @@ export default function OpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    Repository docs ↗
+                    Contributing guide ↗
                   </a>
                   <a
                     href={project.issue}
@@ -278,7 +292,7 @@ export default function OpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-cyan-300 bg-cyan-50 px-5 text-sm font-semibold text-cyan-800 hover:bg-cyan-100"
                   >
-                    Good first issue ↗
+                    {project.issueLabel ?? 'Good first issue ↗'}
                   </a>
                 </div>
               </div>

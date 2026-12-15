@@ -38,6 +38,15 @@ import { trackProjectIndexId } from '../../../data/site-content'
  * @tests tests/links.test.js
  */
 
+/**
+ * @zettly-code PL-OSS-COMPLETED-ISSUES-ID-001
+ * @purpose Point cards whose starter issue already merged at the merged pull request instead of the closed issue.
+ * @bug-fix Four cards presented closed issues (commiter #8, zettly #74, hris #58, dbpinball #67) as open beginner issues.
+ * @root-cause Issue URLs were static strings captured on 14 Dec 2026 and never refreshed after the issues completed.
+ * @fix Completed cards link their merged pull requests with a merged label; hero copy states a card may link either kind.
+ * @tests tests/links.test.js
+ */
+
 type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
 
 interface ProjectItem {
@@ -53,6 +62,7 @@ interface ProjectItem {
   contributing: string
   setup: string
   issue: string
+  issueLabel?: string
   tasks: string
 }
 
@@ -98,7 +108,8 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/commiter',
     website: 'https://commiter.programinglive.com/',
     contributing: 'https://github.com/programinglive/commiter/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/commiter/issues/8',
+    issue: 'https://github.com/programinglive/commiter/pull/9',
+    issueLabel: 'Pull request tergabung ↗',
     setup: 'git clone https://github.com/programinglive/commiter.git && cd commiter && npm install && npm test',
     tasks: 'Dokumentasi, contoh penggunaan di berbagai framework, dan validasi lintas platform Windows/Linux.',
   },
@@ -143,7 +154,8 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/zettly',
     website: 'https://zettly.programinglive.com/',
     contributing: 'https://github.com/programinglive/zettly/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/zettly/issues/74',
+    issue: 'https://github.com/programinglive/zettly/pull/76',
+    issueLabel: 'Pull request tergabung ↗',
     setup: 'git clone https://github.com/programinglive/zettly.git && cd zettly && npm install && npm run build',
     tasks: 'Alur kerja drag-and-drop matriks, optimasi tautan dua arah, dan sinkronisasi luring (offline).',
   },
@@ -158,7 +170,8 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/hris',
     website: 'https://github.com/programinglive/hris',
     contributing: 'https://github.com/programinglive/hris/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/hris/issues/58',
+    issue: 'https://github.com/programinglive/hris/pull/59',
+    issueLabel: 'Pull request tergabung ↗',
     setup: 'git clone https://github.com/programinglive/hris.git && cd hris && composer install && npm ci --legacy-peer-deps',
     tasks: 'Validasi modul presensi karyawan, penambahan cakupan tes payroll, dan pengujian perizinan multi-cabang.',
   },
@@ -173,7 +186,8 @@ const projects: Array<ProjectItem> = [
     repository: 'https://github.com/programinglive/dbpinball',
     website: 'https://github.com/programinglive/dbpinball',
     contributing: 'https://github.com/programinglive/dbpinball/blob/main/CONTRIBUTING.md',
-    issue: 'https://github.com/programinglive/dbpinball/issues/67',
+    issue: 'https://github.com/programinglive/dbpinball/pull/70',
+    issueLabel: 'Pull request tergabung ↗',
     setup: 'git clone https://github.com/programinglive/dbpinball.git && cd dbpinball && npm install',
     tasks: 'Peningkatan performa query runner, koneksi driver (Postgres/MySQL/SQLite), dan adapter hook Laravel.',
   },
@@ -207,7 +221,7 @@ export default function IndonesianOpenSourcePage() {
       <PageHero
         eyebrow="Open source sebagai jalur pembelajaran"
         title="Beralih dari pembelajaran terstruktur ke lingkungan pengembangan nyata"
-        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Semua perintah setup diverifikasi pada 14 Desember 2026 terhadap rekaman penyiapan; setiap kartu menautkan satu issue good-first-issue ter-scope dengan review maintainer terkonfirmasi."
+        description="Jelajahi deskripsi proyek, dokumentasi repositori, perintah setup, dan ide kontribusi. Semua perintah setup diverifikasi pada 14 Desember 2026 terhadap rekaman penyiapan; setiap kartu menautkan satu issue good-first-issue ter-scope — atau pull request yang sudah menyelesaikannya — dengan review maintainer terkonfirmasi."
       />
       <Container className="py-14 sm:py-20">
         <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-[1fr_auto] md:items-end">
@@ -288,7 +302,7 @@ export default function IndonesianOpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    Dokumentasi repositori ↗
+                    Panduan kontribusi ↗
                   </a>
                   <a
                     href={project.issue}
@@ -296,7 +310,7 @@ export default function IndonesianOpenSourcePage() {
                     rel="noreferrer"
                     className="inline-flex min-h-11 items-center rounded-full border border-cyan-300 bg-cyan-50 px-5 text-sm font-semibold text-cyan-800 hover:bg-cyan-100"
                   >
-                    Issue pemula ↗
+                    {project.issueLabel ?? 'Issue pemula ↗'}
                   </a>
                 </div>
               </div>

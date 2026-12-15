@@ -173,8 +173,8 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(!openSourcePage.includes('Tested local setup'))
   assert.ok(idOpenSource.includes('Perintah setup (terverifikasi 14 Des 2026)'))
   assert.ok(!idOpenSource.includes('Panduan Penyiapan Lokal Teruji'))
-  assert.ok(openSourcePage.includes('Repository docs ↗'))
-  assert.ok(idOpenSource.includes('Dokumentasi repositori ↗'))
+  assert.ok(openSourcePage.includes('Contributing guide ↗'))
+  assert.ok(idOpenSource.includes('Panduan kontribusi ↗'))
   for (const repository of ['programinglive', 'commiter', 'zettly-editor', 'zettly', 'dbpinball', 'hris', 'windows-gaming-dev-toolkit']) {
     const guide = `https://github.com/programinglive/${repository}/blob/main/CONTRIBUTING.md`
     assert.ok(openSourcePage.includes(guide), `Missing contribution guide link: ${repository}`)
@@ -215,14 +215,40 @@ test('open-source catalog distinguishes setup commands and task suggestions from
   assert.ok(openSourcePage.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
   assert.ok(idOpenSource.includes('cd belajar && composer install && npm ci && cp .env.example .env && php artisan key:generate && php artisan migrate --seed'))
 
-  // 5. Beginner issues: every card links its scoped good-first issue (created 14 Dec 2026)
+  // 5. Beginner issues: open cards link their scoped good-first issue; completed
+  // cards link the merged pull request instead of the now-closed issue (15 Dec 2026).
   assert.ok(openSourcePage.includes('Good first issue ↗'))
   assert.ok(idOpenSource.includes('Issue pemula ↗'))
-  for (const [repo, number] of [['programinglive', '16'], ['belajar', '6'], ['commiter', '8'], ['zettly-editor', '17'], ['windows-gaming-dev-toolkit', '2'], ['zettly', '74'], ['hris', '58'], ['dbpinball', '67']]) {
-    const issue = `https://github.com/programinglive/${repo}/issues/${number}`
-    assert.ok(openSourcePage.includes(issue), `Missing issue link: ${repo}`)
-    assert.ok(idOpenSource.includes(issue), `Missing Indonesian issue link: ${repo}`)
+  assert.ok(openSourcePage.includes('Merged pull request ↗'))
+  assert.ok(idOpenSource.includes('Pull request tergabung ↗'))
+  const expectedCardLinks = [
+    'https://github.com/programinglive/programinglive/issues/16',
+    'https://github.com/programinglive/belajar/issues/6',
+    'https://github.com/programinglive/zettly-editor/issues/17',
+    'https://github.com/programinglive/windows-gaming-dev-toolkit/issues/2',
+    'https://github.com/programinglive/commiter/pull/9',
+    'https://github.com/programinglive/zettly/pull/76',
+    'https://github.com/programinglive/hris/pull/59',
+    'https://github.com/programinglive/dbpinball/pull/70',
+  ]
+  for (const link of expectedCardLinks) {
+    assert.ok(openSourcePage.includes(link), `Missing card link: ${link}`)
+    assert.ok(idOpenSource.includes(link), `Missing Indonesian card link: ${link}`)
   }
+  for (const closedIssue of [
+    'https://github.com/programinglive/commiter/issues/8',
+    'https://github.com/programinglive/zettly/issues/74',
+    'https://github.com/programinglive/hris/issues/58',
+    'https://github.com/programinglive/dbpinball/issues/67',
+  ]) {
+    assert.ok(!openSourcePage.includes(closedIssue), `Closed issue must not be presented as open: ${closedIssue}`)
+    assert.ok(!idOpenSource.includes(closedIssue), `Closed issue must not be presented as open (ID): ${closedIssue}`)
+  }
+})
+
+test('open-source hero copy admits completed cards link merged pull requests', () => {
+  assert.ok(openSourcePage.includes('or the pull request that already completed it'))
+  assert.ok(idOpenSourcePage.includes('pull request yang sudah menyelesaikannya'))
 })
 
 test('creator studio and blog operationalize editorial cadence and consent-first collaboration', async () => {
