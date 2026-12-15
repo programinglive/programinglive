@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.18](https://github.com/programinglive/programinglive/compare/v0.2.17...v0.2.18) (2026-12-15)
+
+
+### 🐛 Bug Fixes
+
+* **open-source:** link merged PRs for completed starter issues ([9ef8071](https://github.com/programinglive/programinglive/commit/9ef80719aa3e02b3c4154eae99940553509f3060)), closes [#8](https://github.com/programinglive/programinglive/issues/8) [#74](https://github.com/programinglive/programinglive/issues/74) [#58](https://github.com/programinglive/programinglive/issues/58) [#67](https://github.com/programinglive/programinglive/issues/67) [#16](https://github.com/programinglive/programinglive/issues/16)
+
 ### [0.2.17](https://github.com/programinglive/programinglive/compare/v0.2.16...v0.2.17) (2026-12-14)
 
 
